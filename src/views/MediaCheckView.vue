@@ -58,6 +58,7 @@ async function playVideo() {
     await video.value.play()
   } catch {
     error.value = '無法開始播放，請確認網址、網路、CORS 或影片編碼後，再按播放。'
+    status.value = '無法開始播放'
   }
 }
 
@@ -126,7 +127,7 @@ onBeforeUnmount(() => {
       <video ref="video" :src="sourceUrl || undefined" playsinline crossorigin="anonymous" preload="metadata"
         aria-label="相容性測試影片" @loadedmetadata="onMetadata" @playing="onPlaying" @pause="onPause"
         @ended="ended = true; status = '已收到影片播畢事件，請人工確認內容完整'"
-        @error="error = '影片載入失敗，請確認網址、CORS、網路及編碼。'" />
+        @error="error = '影片載入失敗，請確認網址、CORS、網路及編碼。'; status = '影片載入失敗'" />
     </div>
     <p role="status">{{ status }}</p>
     <div class="test-actions">
