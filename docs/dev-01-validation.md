@@ -26,8 +26,9 @@
 | 根目錄 `npm run build` | 通過 |
 | 子路徑 `npm run build -- --base /bias-recycling-station/` | 通過；index 的 JS、CSS、favicon 都包含正確子路徑 |
 | 本機 preview 啟動 | 通過；本機 4173 port 可啟動；內嵌瀏覽器連線本機時逾時，因此不宣告本機瀏覽器互動通過 |
-| HTTPS 頁面、路由及重新整理 | 發布後補上結果 |
-| 390px／1194px 瀏覽器尺寸 | 發布後補上結果；不等同實機 |
+| HTTPS 頁面、路由及重新整理 | GitHub Pages 已 built；首頁 → 故事準備頁及直接重新整理 `/#/stories` 通過 |
+| 390px／1194px 瀏覽器尺寸 | 通過；主要按鈕可見、按鈕無陰影、沒有 console error；不等同實機 |
+| 320px 瀏覽器尺寸 | 發現 body 最小寬度加上瀏覽器捲軸造成溢出，已移除該限制；更新預覽後再確認 |
 | 真正手機 Safari／Chrome 開啟 | 待本人以實機開啟 HTTPS 預覽驗收 |
 
 ## 預覽與審查
