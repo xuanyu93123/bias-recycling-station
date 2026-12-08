@@ -23,12 +23,15 @@
 | 項目 | 結果 |
 | --- | --- |
 | 依 lockfile 重新安裝 `npm ci` | 通過，38 個套件，audit 0 vulnerabilities |
+| `npm run dev` | 通過，Vite 在 5173 port 啟動；測試結束後已停止本機伺服器 |
 | 根目錄 `npm run build` | 通過 |
 | 子路徑 `npm run build -- --base /bias-recycling-station/` | 通過；index 的 JS、CSS、favicon 都包含正確子路徑 |
 | 本機 preview 啟動 | 通過；本機 4173 port 可啟動；內嵌瀏覽器連線本機時逾時，因此不宣告本機瀏覽器互動通過 |
 | HTTPS 頁面、路由及重新整理 | GitHub Pages 已 built；首頁 → 故事準備頁及直接重新整理 `/#/stories` 通過 |
 | 390px／1194px 瀏覽器尺寸 | 通過；主要按鈕可見、按鈕無陰影、沒有 console error；不等同實機 |
-| 320px 瀏覽器尺寸 | 發現 body 最小寬度加上瀏覽器捲軸造成溢出，已移除該限制；更新預覽後再確認 |
+| 320px 瀏覽器尺寸 | 修正後通過；viewport 320px、clientWidth 305px、scrollWidth 305px，沒有橫向溢出 |
+| hash 路由的跳至主要內容連結 | Tab＋Enter 將焦點移至 main-content，hash 維持 `#/` |
+| 未知路徑與回首頁 | 通過；`/#/missing` 顯示找不到頁面，回首頁可操作 |
 | 真正手機 Safari／Chrome 開啟 | 待本人以實機開啟 HTTPS 預覽驗收 |
 
 ## 預覽與審查
@@ -36,5 +39,9 @@
 預覽：<https://xuanyu93123.github.io/bias-recycling-station/#/>。
 
 原始碼以 `feat/dev-01-project-bootstrap` 分支交付 PR；預覽由同次建置結果發布至 `gh-pages`，不因 PR 尚未合併而宣告正式版本上線。DEV-01 的實機驗收未完成前保留 issue 開啟。
+
+PR：<https://github.com/xuanyu93123/bias-recycling-station/pull/27>；任務：<https://github.com/xuanyu93123/bias-recycling-station/issues/2>。
+
+PM 可在手機開啟 HTTPS 預覽，按「開始體驗」，確認故事準備頁能顯示，重新整理後仍可顯示。實際裝置型號及 Safari／Chrome 版本請回填到 DEV-01。這一輪只驗證專案啟動與預覽，不驗收尚未實作的選書／影片流程。
 
 Repo 改公開及使用 GitHub Pages 已由 PM 明確確認。PM-01 的 R2、素材權限、費用與正式網域等其他項目仍待完成，不能視為整張 PM-01 已驗收。
