@@ -18,7 +18,7 @@ defineEmits(['exit'])
 
 <style scoped>
 .app-shell { height: 100svh; display: flex; flex-direction: column; gap: 16px; padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); background: var(--color-paper); }
-.app-shell--home { background: var(--color-sky); }
+.app-shell--home { height: 100dvh; background: var(--color-sky); }
 .shell-content { flex: 1; min-height: 0; min-width: 0; overflow-y: auto; overflow-x: hidden; outline-offset: -3px; }
 .shell-footer { display: flex; flex-direction: column-reverse; align-items: center; gap: 12px; flex-shrink: 0; }
 .shell-actions { width: 100%; display: flex; gap: 16px; }
