@@ -1,0 +1,66 @@
+:root {
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  color: #171717;
+  background: #fff6d7;
+  font-synthesis: none;
+  line-height: 1.65;
+  font-weight: 500;
+  --paper: #fff6d7;
+  --yellow: #ffe349;
+  --blue: #a8d6e8;
+  --green: #2c9748;
+  --ink: #171717;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+button, a { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #176a31; outline-offset: 6px; }
+.app-shell { min-height: 100svh; max-width: 1440px; margin: 0 auto; padding: 32px 48px 24px; display: flex; flex-direction: column; }
+.site-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.wordmark { font-size: 28px; font-weight: 900; letter-spacing: -1px; display: inline-flex; align-items: center; gap: 8px; }
+.brand-dot { background: var(--green); width: 10px; height: 10px; border-radius: 50%; }
+.venue { font-size: 15px; }
+main { flex: 1; display: flex; outline: none; }
+.home-view { width: 100%; display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center; gap: 48px; padding: 80px 0; }
+.eyebrow { margin: 0 0 20px; font-size: 14px; font-weight: 800; letter-spacing: 2px; }
+h1 { font-size: clamp(38px, 4.2vw, 64px); font-weight: 900; line-height: 1.35; letter-spacing: -1.8px; margin: 0 0 24px; text-wrap: balance; }
+.highlight { text-decoration: underline; text-decoration-color: var(--green); text-decoration-thickness: 8px; text-underline-offset: 10px; }
+.intro { font-size: 19px; margin: 0 0 36px; }
+.button { min-height: 58px; padding: 12px 26px; border: 3px solid var(--ink); border-radius: 12px; display: inline-flex; justify-content: center; align-items: center; gap: 40px; font-size: 21px; font-weight: 800; text-decoration: none; box-shadow: none; }
+.button-primary { background: var(--yellow); }
+.button-primary:hover { background: #ffec77; }
+.button-primary:active { background: #f4d62c; }
+.onsite-note { font-size: 14px; margin: 16px 0 0; }
+.site-footer { font-size: 16px; color: #4a4684; padding-bottom: env(safe-area-inset-bottom); }
+.books { position: relative; width: 330px; height: 320px; margin: 0 auto; }
+.book { width: 182px; height: 258px; position: absolute; border: 4px solid var(--ink); border-radius: 14px 7px 6px 14px; }
+.book::before { content: ""; position: absolute; left: 14px; top: 0; bottom: 23px; border-left: 2px solid rgb(23 23 23 / 25%); }
+.book-blue { background: var(--blue); left: 16px; top: 20px; transform: rotate(-12deg); }
+.book-yellow { background: var(--yellow); right: 0; top: 55px; transform: rotate(8deg); }
+.cover-label { display: block; height: 24px; width: 92px; background: var(--paper); border: 3px solid var(--ink); margin: 36px auto; border-radius: 3px; }
+.pages { position: absolute; height: 22px; left: 3px; right: 6px; bottom: 3px; background: var(--paper); border: 3px solid var(--ink); border-radius: 10px 0 0 10px; }
+.pages::after { content: ""; position: absolute; left: 10px; right: 5px; top: 7px; border-top: 1px solid #77705d; }
+.message-view { width: 100%; padding: 90px 0; align-self: center; }
+.skip-link { position: fixed; left: 16px; top: -120px; z-index: 10; padding: 12px; background: white; }
+.skip-link:focus { top: 16px; }
+
+@media (width < 1024px) {
+  .app-shell { padding: 24px 20px 20px; }
+  .site-header { flex-direction: column; text-align: center; gap: 8px; }
+  .wordmark { font-size: 30px; }
+  .venue { font-size: 13px; }
+  .home-view { grid-template-columns: 1fr; gap: 28px; text-align: center; padding: 48px 0 32px; }
+  .home-copy { display: flex; flex-direction: column; align-items: center; }
+  h1 { font-size: clamp(34px, 7.5vw, 48px); letter-spacing: -1.2px; }
+  .eyebrow { font-size: 11px; letter-spacing: 1.4px; margin-bottom: 16px; }
+  .intro { font-size: 16px; margin-bottom: 26px; }
+  .highlight { text-decoration-thickness: 6px; text-underline-offset: 8px; }
+  .books { width: 264px; height: 258px; }
+  .book { width: 146px; height: 206px; }
+  .book-yellow { top: 42px; }
+  .cover-label { width: 74px; height: 20px; margin-top: 28px; }
+  .site-footer { text-align: center; font-size: 14px; padding-top: 12px; }
+  .message-view { padding: 64px 0; text-align: center; }
+}
