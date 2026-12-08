@@ -4,13 +4,77 @@
 
 ## 專案狀態
 
-開發規格與任務已整理，程式尚未實作。預計採 Vue 3＋Vite＋JavaScript；手機和平板共用一套程式，以可用寬度調整排版。兩者皆需連網，影片由 Cloudflare R2 提供；網站主機及網域由 PM-01 確認。
+DEV-01 基礎專案：Vue 3＋Vite＋JavaScript、Vue Router hash 路由，以及首頁／故事準備頁的基礎骨架。正式 Figma 畫面、五故事資料、流程守衛與播放器依後續 issues 實作；目前沒有可播放影片。
+
+手機和平板共用一套程式，以可用寬度調整排版。兩者皆需連網，影片由 Cloudflare R2 提供。已確認將 repo 公開，網站採 GitHub Pages；R2／正式網域等其餘前置事項仍由 PM-01 追蹤。
+
+## 開發環境與指令
+
+使用 **Node.js 24 LTS** 與 npm；`.node-version` 記錄主要版本，`.npmrc` 會拒絕不相容的 Node 版本。這台電腦原本的 Node 20.12.0 須升級或改用本地準備的 Node 24。不要用舊版 Node 強制略過版本檢查。
+
+```sh
+npm ci
+npm run dev
+```
+
+開發網址：<http://localhost:5173/#/>。開發伺服器綁定 `0.0.0.0`，手機與電腦連上同一 Wi-Fi 後，可用 `http://電腦區網IP:5173/#/` 檢查版面；是否能連線仍取決於現場網路隔離及電腦防火牆。這是區網 HTTP 測試，不能當成正式 HTTPS 手機驗收。
+
+```sh
+npm run build
+npm run preview
+```
+
+建置輸出至 `dist/`；發布檔本機預覽：<http://localhost:4173/#/>。`vite preview` 用於檢查建置結果，不能當正式網站主機。
+
+目前路由：`/#/` 首頁、`/#/stories` 故事準備頁、未知路徑顯示找不到頁面。hash 後路徑不傳給主機，直接進入或重新整理 `/#/stories` 不需要主機 rewrite。完整體驗路由及進入條件在 DEV-05 實作。
+
+## 部署與子路徑
+
+`.env.example` 提供 `APP_BASE_PATH` 範例；預設 `/`，適用 Cloudflare Pages 等根目錄網站。若使用 GitHub Pages 專案網址，建置前設定 `/bias-recycling-station/`。
+
+PowerShell：
+
+```powershell
+$env:APP_BASE_PATH = '/bias-recycling-station/'
+npm run build
+npm run preview
+```
+
+macOS／Linux：
+
+```sh
+APP_BASE_PATH=/bias-recycling-station/ npm run build
+```
+
+子路徑建置的本機預覽是 `http://localhost:4173/bias-recycling-station/#/`。切回根路徑時，移除環境變數或設為 `/` 後重新建置。
+
+預覽網址：<https://xuanyu93123.github.io/bias-recycling-station/#/>。本次經 PM 確認，repo 的程式、文件與 issues 改為公開，使用 GitHub Pages。建置檔透過 `gh-pages` 分支發布，原始碼另由功能分支與 PR 審查；目前不自動部署每次變更，更新預覽時須重新建置並發布。
+
+CI 範例位於 [docs/examples/build.yml](docs/examples/build.yml)，具備 GitHub `workflow` 權限後可啟用。正式手機實機開啟仍須另行驗收，不以瀏覽器的手機尺寸模擬取代。
+
+不要把任何金鑰寫入 `VITE_` 環境變數，它們會被送到瀏覽器。影片不進 Git，素材網址由後續媒體設定任務整合。
+
+## 專案結構
+
+```text
+src/
+  main.js                 Vue 啟動入口
+  App.vue                 共用頁面外框
+  router/index.js         hash 路由
+  components/             共用元件
+  views/                  頁面
+  styles/main.css         基礎響應式樣式
+public/                   不經轉換的靜態素材
+docs/                     規格、排程與工作紀錄
+vite.config.js            Vite 及部署 base 設定
+```
 
 ## 文件
 
 - [開發規格 v0.7](docs/spec.md)
 - [開發任務與相對排程 v1.0](docs/development-plan.md)
 - [GitHub 任務索引](docs/issues.md)
+- [DEV-01 驗證與交付紀錄](docs/dev-01-validation.md)
 - [Figma prototype](https://www.figma.com/design/a7SPEXc7bsTLiuoKH5uJt3)
 
 ## 本次範圍
@@ -25,6 +89,6 @@
 
 ## 工作方式
 
-以 issue 的驗收條件與相依任務追蹤。18 項 P0 開發任務預估 17 人日（每人日 6 小時），另留 3 日緩衝；7 項 PM 任務協調素材、權限與驗收；P1 動態待所有 P0 通過後再評估。D1 及展示日期待 PM 排定，不自動設定截止日或負責人。
+全部 issues 由 [@xuanyu93123](https://github.com/xuanyu93123) 負責，同一人兼任 PM 與開發。DEV-01 於 2026-12-08 開始；後續日期須合併 PM 工作、素材等待及實機安排後重估。
 
-專案初始化完成後，由 DEV-01 補上實際安裝、啟動、測試與 build 指令。
+以 issue 的驗收條件與相依任務追蹤。18 項 P0 開發任務預估 17 人日（每人日 6 小時），另留 3 日緩衝；7 項 PM 任務協調素材、權限與驗收，其時間另計；P1 動態待所有 P0 通過後再評估。
