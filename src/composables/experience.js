@@ -13,6 +13,7 @@ function emptyState(currentStep = 'home') {
     lastPlaybackPosition: 0,
     videoCompleted: false,
     videoError: null,
+    videoNotice: null,
     retryCount: 0,
     exitConfirmOpen: false,
     videoStatusBeforeExit: null,
@@ -160,6 +161,22 @@ export function createExperience({ catalog = stories, random = Math.random } = {
         if (!isCurrent() || !playbackStatuses.has(status)) return false
         state.videoStatus = status
         state.videoError = status === 'error' ? String(error ?? '播放失敗') : null
+        if (status === 'playing') state.videoNotice = null
+        return true
+      },
+      beginRetry() {
+        if (!isCurrent() || state.videoStatus !== 'error') return false
+        state.retryCount += 1
+        state.videoStatus = 'loading'
+        state.videoError = null
+        state.videoNotice = null
+        return true
+      },
+      restartFromBeginning() {
+        if (!isCurrent() || state.retryCount === 0 || state.videoStatus !== 'loading') return false
+        state.watchedUntil = 0
+        state.lastPlaybackPosition = 0
+        state.videoNotice = '無法恢復原位置，請從頭播放，完整聽完故事後再繼續。'
         return true
       },
       reportProgress({ watchedUntil, position }) {

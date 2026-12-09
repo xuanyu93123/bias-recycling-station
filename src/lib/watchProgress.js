@@ -2,8 +2,8 @@ const rangeTolerance = 0.05
 const sampleTolerance = 0.25
 
 /** Browser played ranges, joined only from the beginning; buffered/seekable are not viewing evidence. */
-export function continuousPlayedUntil(ranges) {
-  let until = 0
+export function continuousPlayedUntil(ranges, verifiedPrefix = 0) {
+  let until = verifiedPrefix
   for (const [start, end] of ranges) {
     if (!Number.isFinite(start) || !Number.isFinite(end) || start < 0 || end < start) break
     if (start > until + rangeTolerance) break
@@ -30,7 +30,8 @@ export function createWatchProgress(initial = 0) {
       if (!anchor || !Number.isFinite(position) || position < 0 || !Number.isFinite(at) || at < anchor.at) return correction()
       const elapsed = (at - anchor.at) / 1000
       if (position - anchor.position > elapsed + sampleTolerance) return correction()
-      const playedUntil = continuousPlayedUntil(ranges)
+      // load() clears native played ranges. Only a previously verified prefix may bridge that reset.
+      const playedUntil = continuousPlayedUntil(ranges, initial)
       if (position > watchedUntil + rangeTolerance && position > playedUntil + rangeTolerance) return correction()
       watchedUntil = Math.max(watchedUntil, Math.min(position, playedUntil))
       anchor = { position, at }

@@ -15,6 +15,8 @@ const navigation = useExperienceNavigation()
 const video = ref(null)
 const active = computed(() => ['playing', 'buffering'].includes(state.videoStatus))
 const canPlay = computed(() => ['ready', 'paused', 'playing', 'buffering'].includes(state.videoStatus))
+const waiting = computed(() => ['loading', 'buffering'].includes(state.videoStatus))
+const failed = computed(() => state.videoStatus === 'error')
 const statusText = computed(() => ({
   idle: '影片載入中，請稍候。', loading: '影片載入中，請稍候。', ready: '點一下開始播放。',
   playing: '影片播放中 · 可暫停，無法快轉', paused: '影片已暫停，請按繼續播放。',
@@ -41,14 +43,22 @@ onBeforeUnmount(() => { stopWatchingExit?.(); controller?.dispose(); session?.di
           <StepBadge>03 / 聽故事</StepBadge>
           <h1 id="watch-title">{{ selectedStory?.departmentName }}</h1>
         </header>
-        <div class="watch__media">
+        <div class="watch__media" :class="{ 'watch__media--waiting': waiting || failed }" :aria-busy="waiting">
           <video ref="video" :poster="selectedStory?.posterUrl || undefined" :aria-label="`${selectedStory?.departmentName}的故事影片`"
             playsinline webkit-playsinline preload="metadata" crossorigin="anonymous" tabindex="-1"
             controlslist="nodownload nofullscreen noremoteplayback" disablepictureinpicture disableremoteplayback
             @contextmenu.prevent @dblclick.prevent />
+          <div v-if="waiting || failed" class="watch__message" :class="{ 'watch__message--error': failed }" :role="failed ? 'alert' : 'status'">
+            <h2 v-if="failed">影片暫時無法播放</h2>
+            <h2 v-else-if="state.videoStatus === 'buffering'">故事緩衝中…</h2>
+            <h2 v-else><span class="mobile-copy">故事載入中…</span><span class="tablet-copy">正在準備故事畫面…</span></h2>
+            <p>{{ failed ? state.videoError : state.videoStatus === 'buffering' ? '請稍候，故事即將繼續。' : '請稍候，故事即將開始。' }}</p>
+          </div>
         </div>
         <div class="watch__controls" :class="{ 'watch__controls--complete': state.videoCompleted }">
           <p v-if="state.videoCompleted" class="watch__complete" role="status"><span aria-hidden="true"><img :src="check" alt="" /></span>故事已播放完畢</p>
+          <p v-else-if="failed" class="watch__error-copy"><span class="mobile-copy">網路可能暫時不穩，<br>請確認連線後重試。</span><span class="tablet-copy">播放尚未完成，請重試後繼續觀看。</span></p>
+          <p v-else-if="state.videoStatus === 'loading'" class="watch__status"><span class="mobile-copy">播放影片需要網路連線。</span><span class="tablet-copy">載入中，請稍候。影片尚未開始播放。</span></p>
           <template v-else>
             <BaseButton class="watch__toggle" variant="secondary" :disabled="!canPlay" @click="active ? controller?.pause() : controller?.play()">
               {{ active ? '暫停' : state.videoStatus === 'paused' ? '繼續播放' : '開始播放' }}
@@ -59,11 +69,17 @@ onBeforeUnmount(() => { stopWatchingExit?.(); controller?.dispose(); session?.di
             </p>
           </template>
         </div>
-        <p v-if="!state.videoCompleted" class="watch__instruction">請把故事聽完，再繼續下一步。</p>
+        <p v-if="failed" class="watch__failure-detail mobile-copy">如果仍無法播放，請現場工作人員協助。</p>
+        <p v-else-if="state.videoNotice" class="watch__notice" role="status">{{ state.videoNotice }}</p>
+        <p v-else-if="!state.videoCompleted && state.videoStatus !== 'loading'" class="watch__instruction">請把故事聽完，再繼續下一步。</p>
       </div>
     </section>
     <template #actions>
-      <BaseButton :disabled="!state.videoCompleted" @click="navigation.writeReframe">
+      <template v-if="failed">
+        <BaseButton class="watch__exit" variant="secondary" @click="experience.requestExit">結束體驗</BaseButton>
+        <BaseButton @click="controller?.retry()">重試播放</BaseButton>
+      </template>
+      <BaseButton v-else :disabled="!state.videoCompleted" @click="navigation.writeReframe">
         <template v-if="state.videoCompleted"><span class="mobile-copy">寫下新的想法</span><span class="tablet-copy">寫下現在的想法</span></template>
         <template v-else>觀看完畢後繼續</template>
       </BaseButton>
@@ -77,8 +93,16 @@ onBeforeUnmount(() => { stopWatchingExit?.(); controller?.dispose(); session?.di
 .watch__heading { display: flex; flex-direction: column; gap: 16px; }
 .watch :deep(.step-badge) { height: 32px; padding: 4px 12px; border-radius: 3px; }
 .watch h1 { font-size: 20px; font-weight: 900; line-height: 1.45; }
-.watch__media { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border: 2px solid var(--color-ink); border-radius: 12px; background: var(--color-ink); }
+.watch__media { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border: 2px solid var(--color-ink); border-radius: 12px; background: var(--color-ink); }
 .watch video { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.watch__media--waiting video { opacity: .28; }
+.watch__message { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: calc(100% - 44px); max-width: 600px; display: flex; flex-direction: column; gap: 8px; padding: 12px 16px; border: 2px solid var(--color-ink); border-radius: var(--radius-card); background: var(--color-white); text-align: center; }
+.watch__message--error { background: var(--color-yellow); }
+.watch__message h2 { font-size: 22px; font-weight: 900; line-height: 1.45; }
+.watch__message p { font-size: 14px; font-weight: 500; line-height: 1.45; }
+.watch__error-copy { font-size: 17px; font-weight: 500; line-height: 1.45; }
+.watch__failure-detail, .watch__notice { font-size: 14px; font-weight: 500; line-height: 1.45; }
+.watch__exit { display: none; }
 .watch__controls { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; }
 .watch__controls--complete { align-items: flex-start; }
 .watch__toggle { flex: 0 0 120px; }
@@ -107,5 +131,11 @@ onBeforeUnmount(() => { stopWatchingExit?.(); controller?.dispose(); session?.di
   .watch__complete span { display: none; }
   .watch__controls--complete { align-items: center; }
   .watch__instruction { display: none; }
+  .watch__message { gap: 12px; padding: 24px 32px; border-width: 3px; }
+  .watch__message h2 { font-size: 32px; }
+  .watch__message p { font-size: 20px; }
+  .watch__error-copy { font-size: 18px; text-align: center; width: 100%; }
+  .watch__failure-detail, .watch__notice { font-size: 16px; text-align: center; }
+  .watch__exit { display: inline-flex; }
 }
 </style>

@@ -14,20 +14,24 @@ class FakeVideo extends EventTarget {
   readyState = 4
   playbackRate = 1
   ranges = []
+  bufferRanges = []
+  seekRanges = [[0, 8]]
   loads = 0
   pauses = 0
   plays = 0
   error = null
   src = ''
   get played() { return { length: this.ranges.length, start: i => this.ranges[i][0], end: i => this.ranges[i][1] } }
-  load() { this.loads += 1 }
+  get buffered() { return { length: this.bufferRanges.length, start: i => this.bufferRanges[i][0], end: i => this.bufferRanges[i][1] } }
+  get seekable() { return { length: this.seekRanges.length, start: i => this.seekRanges[i][0], end: i => this.seekRanges[i][1] } }
+  load() { this.loads += 1; this.readyState = 0; this.currentTime = 0; this.ranges = []; this.bufferRanges = []; this.error = null; this.ended = false; this.seeking = false }
   removeAttribute(name) { if (name === 'src') this.src = '' }
   emit(type) { this.dispatchEvent(new Event(type)) }
   async play() { this.plays += 1; this.paused = false; this.emit('play'); if (!this.paused) this.emit('playing') }
   pause() { this.pauses += 1; this.paused = true; this.emit('pause') }
 }
 
-function fixture({ ready = true } = {}) {
+function fixture({ ready = true, timers = {} } = {}) {
   const experience = createExperience({ catalog: stories.map(s => ({ ...s, enabled: true })) })
   experience.startExperience()
   experience.selectStory('cs')
@@ -40,9 +44,9 @@ function fixture({ ready = true } = {}) {
   visibility.visibilityState = 'visible'
   const lifecycle = new EventTarget()
   let clock = 0
-  const controller = createVideoPlayback({ media, session, source: 'https://media.example/cs-v1.mp4', visibility, lifecycle, now: () => clock })
+  const controller = createVideoPlayback({ media, session, source: 'https://media.example/cs-v1.mp4', visibility, lifecycle, now: () => clock, timers })
   session.onCleanup(bindPlaybackExit(experience, controller))
-  if (ready) media.emit('loadedmetadata')
+  if (ready) { media.readyState = 4; media.emit('loadedmetadata') }
   const advance = (position, elapsed = 1000) => {
     clock += elapsed
     media.currentTime = position
@@ -472,5 +476,302 @@ test('disposal removes every interruption listener and cannot resume a new round
   media.emit('ended')
   assert.equal(experience.state.videoCompleted, false)
   assert.equal(experience.state.watchedUntil, 0)
+  controller.dispose()
+})
+
+function fakeTimers() {
+  let at = 0
+  let serial = 0
+  const tasks = new Map()
+  return {
+    schedule(callback, delay) { const id = ++serial; tasks.set(id, { at: at + delay, callback }); return id },
+    cancel(id) { tasks.delete(id) },
+    get pending() { return tasks.size },
+    tick(elapsed) {
+      const end = at + elapsed
+      while (true) {
+        const next = [...tasks].filter(([, task]) => task.at <= end).sort((a, b) => a[1].at - b[1].at)[0]
+        if (!next) break
+        at = next[1].at
+        tasks.delete(next[0])
+        next[1].callback()
+      }
+      at = end
+    },
+  }
+}
+
+function reloadReady(media) { media.readyState = 4; media.emit('loadedmetadata'); media.emit('canplay') }
+
+test('loading times out only after 20 uninterrupted seconds; only actual media progress resets the wait', () => {
+  const timers = fakeTimers()
+  const { experience, media, controller } = fixture({ ready: false, timers })
+  timers.tick(19_999)
+  assert.equal(experience.state.videoStatus, 'loading')
+  media.emit('progress') // An event without newly buffered data is not progress.
+  media.emit('stalled')
+  timers.tick(1)
+  assert.equal(experience.state.videoStatus, 'error')
+  assert.match(experience.state.videoError, /20 秒/)
+  assert.equal(experience.state.videoCompleted, false)
+  assert.equal(timers.pending, 0)
+  assert.equal(controller.retry(), true)
+  timers.tick(19_000)
+  media.bufferRanges = [[0, 1]]
+  media.emit('progress')
+  timers.tick(19_999)
+  assert.equal(experience.state.videoStatus, 'loading')
+  timers.tick(1)
+  assert.equal(experience.state.videoStatus, 'error')
+  controller.dispose()
+})
+
+test('ready, manual pause, error and completed states never run a timeout', async () => {
+  const timers = fakeTimers()
+  const { experience, media, controller, advance } = fixture({ timers })
+  timers.tick(60_000)
+  assert.equal(experience.state.videoStatus, 'ready')
+  await controller.play()
+  advance(2, 2000)
+  media.emit('waiting')
+  timers.tick(19_000)
+  controller.pause()
+  timers.tick(60_000)
+  assert.equal(experience.state.videoStatus, 'paused')
+  assert.equal(timers.pending, 0)
+  await controller.play()
+  for (let p = 3; p <= 8; p += 1) advance(p)
+  media.ended = true
+  media.pause()
+  media.emit('ended')
+  timers.tick(60_000)
+  assert.equal(experience.state.videoCompleted, true)
+  assert.equal(controller.retry(), false)
+  assert.equal(timers.pending, 0)
+  controller.dispose()
+})
+
+test('background, blur, freeze and confirmation discard elapsed loading time instead of accumulating it', () => {
+  for (const kind of ['visibility', 'focus', 'freeze', 'dialog']) {
+    const timers = fakeTimers()
+    const context = fixture({ ready: false, timers })
+    const { experience, controller } = context
+    timers.tick(19_000)
+    if (kind === 'dialog') experience.requestExit()
+    else interrupt(context, kind)
+    timers.tick(60_000)
+    assert.equal(experience.state.videoStatus, 'loading', kind)
+    assert.equal(timers.pending, 0)
+    if (kind === 'dialog') experience.cancelExit()
+    else interrupt(context, kind, true)
+    timers.tick(19_999)
+    assert.equal(experience.state.videoStatus, 'loading', kind)
+    timers.tick(1)
+    assert.equal(experience.state.videoStatus, 'error', kind)
+    controller.dispose()
+  }
+})
+
+test('a pending play request is timed, repeated waiting cannot postpone timeout, and late resolution cannot restart it', async () => {
+  const timers = fakeTimers()
+  const { experience, media, controller } = fixture({ timers })
+  let resolvePlay
+  media.play = () => new Promise(resolve => { resolvePlay = () => { media.paused = false; media.emit('playing'); resolve() } })
+  const pending = controller.play()
+  assert.equal(experience.state.videoStatus, 'buffering')
+  timers.tick(19_000)
+  media.emit('waiting')
+  timers.tick(1000)
+  assert.equal(experience.state.videoStatus, 'error')
+  resolvePlay()
+  assert.equal(await pending, false)
+  assert.equal(media.paused, true)
+  assert.equal(experience.state.videoCompleted, false)
+  controller.dispose()
+})
+
+test('buffering progress postpones timeout without adding viewing progress, and playing stops the wait', async () => {
+  const timers = fakeTimers()
+  const { experience, media, controller, advance } = fixture({ timers })
+  await controller.play()
+  advance(2, 2000)
+  media.emit('waiting')
+  timers.tick(19_000)
+  media.bufferRanges = [[0, 7]]
+  media.emit('progress')
+  timers.tick(19_000)
+  assert.equal(experience.state.videoStatus, 'buffering')
+  assert.equal(experience.state.watchedUntil, 2)
+  media.emit('playing')
+  assert.equal(timers.pending, 0)
+  advance(3)
+  assert.equal(experience.state.watchedUntil, 3)
+  controller.dispose()
+})
+
+test('same-page retry reloads exactly the same source, retains only the verified prefix and needs a new play action', async () => {
+  const { experience, media, controller, advance, setClock } = fixture()
+  await controller.play()
+  advance(3, 3000)
+  media.error = { code: 2 }
+  media.emit('error')
+  assert.equal(experience.state.watchedUntil, 3)
+  assert.equal(controller.retry(), true)
+  assert.equal(controller.retry(), false)
+  assert.equal(experience.state.retryCount, 1)
+  assert.equal(media.src, 'https://media.example/cs-v1.mp4')
+  assert.equal(media.loads, 2)
+  assert.equal(experience.state.videoStatus, 'loading')
+  assert.equal(experience.state.videoCompleted, false)
+  reloadReady(media)
+  assert.equal(media.currentTime, 3)
+  assert.equal(media.plays, 1)
+  assert.equal(experience.state.videoStatus, 'paused')
+  assert.equal(experience.state.watchedUntil, 3)
+  await controller.play()
+  media.ranges = [[3, 4]] // The native played ranges were reset by load().
+  media.currentTime = 4
+  media.emit('timeupdate') // Too fast cannot advance even with a seeded prefix.
+  assert.equal(experience.state.watchedUntil, 3)
+  media.emit('seeked')
+  for (let p = 4; p <= 8; p += 1) {
+    setClock(p * 1000)
+    media.ranges = [[3, p]]
+    media.currentTime = p
+    media.emit('timeupdate')
+  }
+  media.ended = true
+  media.pause()
+  media.emit('ended')
+  assert.equal(experience.state.videoCompleted, true)
+  assert.equal(experience.state.retryCount, 1)
+  controller.dispose()
+})
+
+test('retry cannot bridge a newly unwatched gap or accept a synthetic completion', async () => {
+  const { experience, media, controller, advance, setClock } = fixture()
+  await controller.play()
+  advance(3, 3000)
+  media.emit('error')
+  controller.retry()
+  reloadReady(media)
+  media.ended = true
+  media.emit('ended')
+  assert.equal(experience.state.videoCompleted, false)
+  media.ended = false
+  await controller.play()
+  setClock(5000)
+  media.currentTime = 5
+  media.ranges = [[4, 5]]
+  media.emit('timeupdate')
+  assert.equal(media.currentTime, 3)
+  assert.equal(experience.state.watchedUntil, 3)
+  assert.equal(experience.state.videoCompleted, false)
+  controller.dispose()
+})
+
+test('unseekable or changed media explicitly restarts from zero and discards the old viewing prefix', async () => {
+  for (const cause of ['unseekable', 'changed-duration', 'seek-throws']) {
+    const { experience, media, controller, advance } = fixture()
+    await controller.play()
+    advance(3, 3000)
+    media.emit('error')
+    controller.retry()
+    if (cause === 'unseekable') media.seekRanges = []
+    if (cause === 'changed-duration') media.duration = 6
+    if (cause === 'seek-throws') {
+      let position = 0
+      Object.defineProperty(media, 'currentTime', { get: () => position, set: value => { if (value > 0) throw new Error('no seek'); position = value } })
+    }
+    reloadReady(media)
+    assert.equal(media.currentTime, 0, cause)
+    assert.equal(experience.state.watchedUntil, 0, cause)
+    assert.equal(experience.state.lastPlaybackPosition, 0, cause)
+    assert.match(experience.state.videoNotice, /無法恢復原位置.*從頭/)
+    assert.equal(experience.state.videoStatus, 'ready')
+    assert.equal(experience.state.videoCompleted, false)
+    assert.equal(media.paused, true)
+    controller.dispose()
+  }
+})
+
+test('repeated 404/unsupported failures remain retryable and exit clears all pending recovery and timers', () => {
+  const timers = fakeTimers()
+  const { experience, media, controller } = fixture({ timers })
+  for (const code of [2, 4, 3]) {
+    media.error = { code }
+    media.emit('error')
+    assert.equal(experience.state.videoStatus, 'error')
+    assert.equal(timers.pending, 0)
+    assert.equal(controller.retry(), true)
+    assert.equal(experience.state.videoStatus, 'loading')
+  }
+  assert.equal(experience.state.retryCount, 3)
+  experience.requestExit()
+  assert.equal(controller.retry(), false)
+  experience.confirmExit()
+  assert.equal(timers.pending, 0)
+  reloadReady(media)
+  timers.tick(60_000)
+  assert.equal(experience.state.currentStep, 'home')
+  assert.equal(experience.state.retryCount, 0)
+  assert.equal(experience.state.videoNotice, null)
+  assert.equal(experience.state.videoCompleted, false)
+})
+
+test('recovery waits for asynchronous seeking, can be interrupted by confirmation and never autoplays', async () => {
+  const timers = fakeTimers()
+  const context = fixture({ timers })
+  const { experience, media, controller, advance } = context
+  await controller.play()
+  advance(3, 3000)
+  media.emit('error')
+  controller.retry()
+  let position = 0
+  Object.defineProperty(media, 'currentTime', { get: () => position, set: value => { position = value; media.seeking = true; media.emit('seeking') } })
+  reloadReady(media)
+  assert.equal(experience.state.videoStatus, 'loading')
+  timers.tick(19_000)
+  experience.requestExit()
+  interrupt(context, 'visibility')
+  timers.tick(60_000)
+  assert.equal(timers.pending, 0)
+  media.seeking = false
+  media.emit('seeked')
+  experience.cancelExit()
+  interrupt(context, 'visibility', true)
+  assert.equal(experience.state.videoStatus, 'paused')
+  assert.equal(experience.state.watchedUntil, 3)
+  assert.equal(media.currentTime, 3)
+  assert.equal(media.paused, true)
+  assert.equal(media.plays, 1)
+  assert.equal(timers.pending, 0)
+  controller.dispose()
+})
+
+test('failed restoration can time out and retry again without losing the verified position', async () => {
+  const timers = fakeTimers()
+  const { experience, media, controller, advance } = fixture({ timers })
+  await controller.play()
+  advance(3, 3000)
+  media.emit('error')
+  controller.retry()
+  media.seekRanges = []
+  media.readyState = 1
+  media.emit('loadedmetadata')
+  timers.tick(20_000)
+  assert.equal(experience.state.videoStatus, 'error')
+  assert.equal(experience.state.watchedUntil, 3)
+  media.readyState = 4
+  media.emit('loadedmetadata')
+  media.emit('canplay')
+  assert.equal(experience.state.videoStatus, 'error')
+  controller.retry()
+  media.seekRanges = [[0, 8]]
+  reloadReady(media)
+  assert.equal(experience.state.retryCount, 2)
+  assert.equal(media.currentTime, 3)
+  assert.equal(experience.state.videoStatus, 'paused')
+  assert.equal(experience.state.videoCompleted, false)
   controller.dispose()
 })
