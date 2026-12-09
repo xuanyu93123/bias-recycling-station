@@ -5,6 +5,8 @@ import BrandIcon from '../components/BrandIcon.vue'
 import BaseButton from '../components/BaseButton.vue'
 import DecorativeBooks from '../components/DecorativeBooks.vue'
 import halftone from '../assets/figma/halftone.svg'
+import { useExperienceNavigation } from '../composables/useExperienceNavigation.js'
+const navigation = useExperienceNavigation()
 </script>
 
 <template>
@@ -20,7 +22,7 @@ import halftone from '../assets/figma/halftone.svg'
       <img class="home-halftone" :src="halftone" alt="" aria-hidden="true" />
       <DecorativeBooks />
     </section>
-    <template #actions><BaseButton :to="{ name: 'stories' }">開始體驗</BaseButton></template>
+    <template #actions><BaseButton @click="navigation.startExperience">開始體驗</BaseButton></template>
   </AppShell>
 </template>
 
