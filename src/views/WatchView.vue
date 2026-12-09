@@ -36,18 +36,20 @@ onBeforeUnmount(() => { stopWatchingExit?.(); controller?.dispose(); session?.di
 </script>
 
 <template>
-  <ExperienceShell sky fit-content>
+  <ExperienceShell sky fit-content stable-scrollbar>
     <section class="watch" aria-labelledby="watch-title">
       <div class="watch__body">
         <header class="watch__heading">
           <StepBadge>03 / 聽故事</StepBadge>
           <h1 id="watch-title">{{ selectedStory?.departmentName }}</h1>
         </header>
-        <div class="watch__media" :class="{ 'watch__media--waiting': waiting || failed }" :aria-busy="waiting">
-          <video ref="video" :poster="selectedStory?.posterUrl || undefined" :aria-label="`${selectedStory?.departmentName}的故事影片`"
-            playsinline webkit-playsinline preload="metadata" crossorigin="anonymous" tabindex="-1"
-            controlslist="nodownload nofullscreen noremoteplayback" disablepictureinpicture disableremoteplayback
-            @contextmenu.prevent @dblclick.prevent />
+        <div class="watch__media-frame">
+          <div class="watch__media" :class="{ 'watch__media--waiting': waiting || failed }" :aria-busy="waiting">
+            <video ref="video" :poster="selectedStory?.posterUrl || undefined" :aria-label="`${selectedStory?.departmentName}的故事影片`"
+              playsinline webkit-playsinline preload="metadata" crossorigin="anonymous" tabindex="-1"
+              controlslist="nodownload nofullscreen noremoteplayback" disablepictureinpicture disableremoteplayback
+              @contextmenu.prevent @dblclick.prevent />
+          </div>
           <div v-if="waiting || failed" class="watch__message" :class="{ 'watch__message--error': failed }" :role="failed ? 'alert' : 'status'">
             <h2 v-if="failed">影片暫時無法播放</h2>
             <h2 v-else-if="state.videoStatus === 'buffering'">故事緩衝中…</h2>
@@ -90,51 +92,62 @@ onBeforeUnmount(() => { stopWatchingExit?.(); controller?.dispose(); session?.di
 .watch { display: flex; flex-direction: column; min-height: 100%; padding-top: max(0px, calc((100cqh - 100cqw * 9 / 16 - 250px) / 2)); }
 .watch__body { display: flex; flex-direction: column; gap: 16px; }
 .watch__heading { display: flex; flex-direction: column; gap: 16px; }
-.watch :deep(.step-badge) { height: 32px; padding: 4px 12px; border-radius: 3px; }
-.watch h1 { font-size: 20px; font-weight: 900; line-height: 1.45; }
-.watch__media { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border: 2px solid var(--color-ink); border-radius: 12px; background: var(--color-ink); }
+.watch :deep(.step-badge) { min-height: 32px; padding: 4px 12px; border-radius: 3px; }
+.watch h1 { font-size: 1.25rem; font-weight: 900; line-height: 1.45; }
+.watch__media-frame { position: relative; width: 100%; align-self: center; container: playback-frame / inline-size; }
+.watch__media { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border: 2px solid var(--color-ink); border-radius: 12px; background: var(--color-ink); }
 .watch video { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
 .watch__media--waiting video { opacity: .28; }
 .watch__message { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: calc(100% - 44px); max-width: 600px; display: flex; flex-direction: column; gap: 8px; padding: 12px 16px; border: 2px solid var(--color-ink); border-radius: var(--radius-card); background: var(--color-white); text-align: center; }
 .watch__message--error { background: var(--color-yellow); }
-.watch__message h2 { font-size: 22px; font-weight: 900; line-height: 1.45; }
-.watch__message p { font-size: 14px; font-weight: 500; line-height: 1.45; }
-.watch__error-copy { font-size: 17px; font-weight: 500; line-height: 1.45; }
-.watch__failure-detail { font-size: 14px; font-weight: 500; line-height: 1.45; }
+.watch__message h2 { font-size: 1.375rem; font-weight: 900; line-height: 1.45; }
+.watch__message p { font-size: 0.875rem; font-weight: 500; line-height: 1.45; }
+.watch__error-copy { font-size: 1.0625rem; font-weight: 500; line-height: 1.45; }
+.watch__failure-detail { font-size: 0.875rem; font-weight: 500; line-height: 1.45; }
 .watch__exit { display: none; }
 .watch__controls { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; }
 .watch__controls--complete { align-items: flex-start; }
 .watch__toggle { flex: 0 0 120px; }
-.watch__status { font-size: 14px; font-weight: 500; line-height: 1.45; }
-.watch__complete { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 700; line-height: 1.45; }
+.watch__status { font-size: 0.875rem; font-weight: 500; line-height: 1.45; }
+.watch__complete { display: flex; align-items: center; gap: 8px; font-size: 1.0625rem; font-weight: 700; line-height: 1.45; }
 .watch__complete span { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; }
-.watch__instruction { min-height: 23px; font-size: 16px; font-weight: 500; line-height: 1.45; }
+.watch__instruction { min-height: 23px; font-size: 1rem; font-weight: 500; line-height: 1.45; }
 @media (max-width: 1023px) {
   @container flow-content (max-height: 480px) {
     .watch__body, .watch__heading { gap: 12px; }
   }
   @container flow-content (max-height: 380px) {
     .watch__body, .watch__heading { gap: 8px; }
-    .watch h1 { font-size: 18px; }
-    .watch__status { font-size: 13px; }
-    .watch__instruction { font-size: 14px; }
+    .watch h1 { font-size: 1.125rem; }
+    .watch__status { font-size: 0.8125rem; }
+    .watch__instruction { font-size: 0.875rem; }
+  }
+  @container playback-frame (width < 17rem) {
+    .watch__message { position: static; transform: none; width: 100%; max-width: none; margin-top: 12px; }
+  }
+  @container flow-content (width < 17rem) {
+    .watch__controls { flex-wrap: wrap; }
   }
 }
 @media (min-width: 1024px) {
   .watch { padding-top: 0; }
   .watch__body { gap: 12px; }
   .watch__heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .watch__media { align-self: center; width: min(920px, calc((100cqh - 64px) * 16 / 9)); border-width: 3px; border-radius: 18px; box-shadow: 6px 7px 0 var(--color-ink); }
+  .watch__media-frame { width: clamp(min(100%, 360px), calc((100cqh - 64px) * 16 / 9), min(100%, 920px)); }
+  .watch__media { border-width: 3px; border-radius: 18px; box-shadow: 6px 7px 0 var(--color-ink); }
   .watch__toggle { min-height: 52px; flex-basis: 132px; padding: 8px 16px; }
-  .watch__status, .watch__complete { font-size: 16px; font-weight: 500; line-height: 1.55; }
+  .watch__status, .watch__complete { font-size: 1rem; font-weight: 500; line-height: 1.55; }
   .watch__complete span { display: none; }
   .watch__controls--complete { align-items: center; }
   .watch__instruction { display: none; }
   .watch__message { gap: 12px; padding: 24px 32px; border-width: 3px; }
-  .watch__message h2 { font-size: 32px; }
-  .watch__message p { font-size: 20px; }
-  .watch__error-copy { font-size: 18px; text-align: center; width: 100%; }
-  .watch__failure-detail { font-size: 16px; text-align: center; }
+  .watch__message h2 { font-size: 2rem; }
+  .watch__message p { font-size: 1.25rem; }
+  .watch__error-copy { font-size: 1.125rem; text-align: center; width: 100%; }
+  .watch__failure-detail { font-size: 1rem; text-align: center; }
   .watch__exit { display: inline-flex; --action-min-width: 220px; }
+  @container playback-frame (width < 24rem) {
+    .watch__message { position: static; transform: none; width: 100%; max-width: none; margin-top: 12px; }
+  }
 }
 </style>

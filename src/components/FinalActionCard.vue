@@ -26,20 +26,20 @@ const isBias = computed(() => props.kind === 'bias')
 
 <style scoped>
 .final-action { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; min-width: 0; min-height: 254px; padding: 16px; border: 2px solid var(--color-ink); border-radius: 16px; background: var(--color-white); }
-.final-action__heading { display: flex; flex-direction: column; gap: 12px; font-size: 22px; font-weight: 900; line-height: 1.45; white-space: pre-line; }
+.final-action__heading { display: flex; flex-direction: column; gap: 12px; font-size: 1.375rem; font-weight: 900; line-height: 1.45; white-space: pre-line; }
 .final-action__tablet-icon { display: none; }
 .final-action__mobile-icon { display: flex; height: 32px; }
-.final-action__paper { padding: 8px; border: 1px solid var(--color-ink); background: var(--color-bias); font-size: 14px; font-weight: 700; line-height: 1.45; }
+.final-action__paper { padding: 8px; border: 1px solid var(--color-ink); background: var(--color-bias); font-size: 0.875rem; font-weight: 700; line-height: 1.45; }
 .final-action--reframe .final-action__paper { background: var(--color-reframe); }
-.final-action__description { font-size: 14px; font-weight: 500; line-height: 22px; white-space: pre-line; }
+.final-action__description { font-size: 0.875rem; font-weight: 500; line-height: 1.57143; white-space: pre-line; }
 @media (min-width: 1024px) {
   .final-action { min-height: 386px; padding: 24px; gap: 16px; border-width: 3px; box-shadow: 4px 5px 0 var(--color-ink); }
-  .final-action__heading { flex-direction: row; align-items: center; gap: 16px; font-size: 28px; }
+  .final-action__heading { flex-direction: row; align-items: center; gap: 16px; font-size: 1.75rem; }
   .final-action__mobile-icon { display: none; }
   .final-action__tablet-icon { display: inline-flex; }
-  .final-action__paper { display: flex; flex-direction: column; gap: 8px; height: 132px; padding: 16px; border-width: 2px; border-radius: 6px; font-size: 16px; }
-  .final-action__quote { font-size: 24px; font-weight: 900; }
+  .final-action__paper { display: flex; flex-direction: column; gap: 8px; min-height: 132px; padding: 16px; border-width: 2px; border-radius: 6px; font-size: 1rem; }
+  .final-action__quote { font-size: 1.5rem; font-weight: 900; }
   .final-action__rule { height: 1px; background: var(--color-ink); opacity: .25; }
-  .final-action__description { font-size: 20px; line-height: 1.45; }
+  .final-action__description { font-size: 1.25rem; line-height: 1.45; }
 }
 </style>

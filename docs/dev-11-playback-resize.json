@@ -1,0 +1,499 @@
+{
+  "date": "2026-12-09",
+  "kind": "real-video-browser-viewport-resize-not-physical-rotation",
+  "url": "https://xuanyu93123.github.io/bias-recycling-station/dev11/#/",
+  "sourceCommit": "c32f5dd9bf05cce03ec5f951586b46d0babe3b69",
+  "checks": [
+    {
+      "label": "ready-portrait",
+      "actions": [
+        {
+          "disabled": true,
+          "text": "觀看完畢後繼續"
+        }
+      ],
+      "ended": false,
+      "font": "16px",
+      "loads": "1",
+      "mainX": 0,
+      "node": "1",
+      "pageX": 0,
+      "path": "#/watch",
+      "paused": true,
+      "played": [],
+      "source": "https://pub-f665986a5b01479a85a9d9a598da084d.r2.dev/%E5%81%8F%E8%A6%8B%E5%9B%9E%E6%94%B6%E7%AB%99-%E8%B3%87%E5%B7%A5_20261208201405.mp4",
+      "time": 0,
+      "title": "資訊工程學系",
+      "videos": 1,
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    {
+      "label": "started-portrait",
+      "actions": [
+        {
+          "disabled": true,
+          "text": "觀看完畢後繼續"
+        }
+      ],
+      "ended": false,
+      "font": "16px",
+      "loads": "1",
+      "mainX": 0,
+      "node": "1",
+      "pageX": 0,
+      "path": "#/watch",
+      "paused": false,
+      "played": [
+        [
+          0,
+          0.002489
+        ]
+      ],
+      "source": "https://pub-f665986a5b01479a85a9d9a598da084d.r2.dev/%E5%81%8F%E8%A6%8B%E5%9B%9E%E6%94%B6%E7%AB%99-%E8%B3%87%E5%B7%A5_20261208201405.mp4",
+      "time": 0.002489,
+      "title": "資訊工程學系",
+      "videos": 1,
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    {
+      "label": "playing-844x390",
+      "actions": [
+        {
+          "disabled": true,
+          "text": "觀看完畢後繼續"
+        }
+      ],
+      "ended": false,
+      "font": "16px",
+      "loads": "1",
+      "mainX": 0,
+      "node": "1",
+      "pageX": 0,
+      "path": "#/watch",
+      "paused": false,
+      "played": [
+        [
+          0,
+          11.300482
+        ]
+      ],
+      "source": "https://pub-f665986a5b01479a85a9d9a598da084d.r2.dev/%E5%81%8F%E8%A6%8B%E5%9B%9E%E6%94%B6%E7%AB%99-%E8%B3%87%E5%B7%A5_20261208201405.mp4",
+      "time": 11.300482,
+      "title": "資訊工程學系",
+      "videos": 1,
+      "viewport": [
+        844,
+        390
+      ]
+    },
+    {
+      "label": "playing-1024x768",
+      "actions": [
+        {
+          "disabled": true,
+          "text": "觀看完畢後繼續"
+        }
+      ],
+      "ended": false,
+      "font": "16px",
+      "loads": "1",
+      "mainX": 0,
+      "node": "1",
+      "pageX": 0,
+      "path": "#/watch",
+      "paused": false,
+      "played": [
+        [
+          0,
+          11.357771
+        ]
+      ],
+      "source": "https://pub-f665986a5b01479a85a9d9a598da084d.r2.dev/%E5%81%8F%E8%A6%8B%E5%9B%9E%E6%94%B6%E7%AB%99-%E8%B3%87%E5%B7%A5_20261208201405.mp4",
+      "time": 11.357771,
+      "title": "資訊工程學系",
+      "videos": 1,
+      "viewport": [
+        1024,
+        768
+      ]
+    },
+    {
+      "label": "playing-1023x768",
+      "actions": [
+        {
+          "disabled": true,
+          "text": "觀看完畢後繼續"
+        }
+      ],
+      "ended": false,
+      "font": "16px",
+      "loads": "1",
+      "mainX": 0,
+      "node": "1",
+      "pageX": 0,
+      "path": "#/watch",
+      "paused": false,
+      "played": [
+        [
+          0,
+          11.426904
+        ]
+      ],
+      "source": "https://pub-f665986a5b01479a85a9d9a598da084d.r2.dev/%E5%81%8F%E8%A6%8B%E5%9B%9E%E6%94%B6%E7%AB%99-%E8%B3%87%E5%B7%A5_20261208201405.mp4",
+      "time": 11.426904,
+      "title": "資訊工程學系",
+      "videos": 1,
+      "viewport": [
+        1023,
+        768
+      ]
+    },
+    {
+      "label": "playing-1194x834",
+      "actions": [
+        {
+          "disabled": true,
+          "text": "觀看完畢後繼續"
+        }
+      ],
+      "ended": false,
+      "font": "16px",
+      "loads": "1",
+      "mainX": 0,
+      "node": "1",
+      "pageX": 0,
+      "path": "#/watch",
+      "paused": false,
+      "played": [
+        [
+          0,
+          11.486846
+        ]
+      ],
+      "source": "https://pub-f665986a5b01479a85a9d9a598da084d.r2.dev/%E5%81%8F%E8%A6%8B%E5%9B%9E%E6%94%B6%E7%AB%99-%E8%B3%87%E5%B7%A5_20261208201405.mp4",
+      "time": 11.486846,
+      "title": "資訊工程學系",
+      "videos": 1,
+      "viewport": [
+        1194,
+        834
+      ]
+    },
+    {
+      "label": "playing-768x1024",
+      "actions": [
+        {
+          "disabled": true,
+          "text": "觀看完畢後繼續"
+        }
+      ],
+      "ended": false,
+      "font": "16px",
+      "loads": "1",
+      "mainX": 0,
+      "node": "1",
+      "pageX": 0,
+      "path": "#/watch",
+      "paused": false,
+      "played": [
+        [
+          0,
+          11.540552
+        ]
+      ],
+      "source": "https://pub-f665986a5b01479a85a9d9a598da084d.r2.dev/%E5%81%8F%E8%A6%8B%E5%9B%9E%E6%94%B6%E7%AB%99-%E8%B3%87%E5%B7%A5_20261208201405.mp4",
+      "time": 11.540552,
+      "title": "資訊工程學系",
+      "videos": 1,
+      "viewport": [
+        768,
+        1024
+      ]
+    },
+    {
+      "label": "playing-390x844",
+      "actions": [
+        {
+          "disabled": true,
+          "text": "觀看完畢後繼續"
+        }
+      ],
+      "ended": false,
+      "font": "16px",
+      "loads": "1",
+      "mainX": 0,
+      "node": "1",
+      "pageX": 0,
+      "path": "#/watch",
+      "paused": false,
+      "played": [
+        [
+          0,
+          11.580511
+        ]
+      ],
+      "source": "https://pub-f665986a5b01479a85a9d9a598da084d.r2.dev/%E5%81%8F%E8%A6%8B%E5%9B%9E%E6%94%B6%E7%AB%99-%E8%B3%87%E5%B7%A5_20261208201405.mp4",
+      "time": 11.580511,
+      "title": "資訊工程學系",
+      "videos": 1,
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    {
+      "label": "manual-pause",
+      "actions": [
+        {
+          "disabled": true,
+          "text": "觀看完畢後繼續"
+        }
+      ],
+      "ended": false,
+      "font": "16px",
+      "loads": "1",
+      "mainX": 0,
+      "node": "1",
+      "pageX": 0,
+      "path": "#/watch",
+      "paused": true,
+      "played": [
+        [
+          0,
+          11.648279
+        ]
+      ],
+      "source": "https://pub-f665986a5b01479a85a9d9a598da084d.r2.dev/%E5%81%8F%E8%A6%8B%E5%9B%9E%E6%94%B6%E7%AB%99-%E8%B3%87%E5%B7%A5_20261208201405.mp4",
+      "time": 11.648279,
+      "title": "資訊工程學系",
+      "videos": 1,
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    {
+      "label": "paused-large-font",
+      "actions": [
+        {
+          "disabled": true,
+          "text": "觀看完畢後繼續"
+        }
+      ],
+      "ended": false,
+      "font": "32px",
+      "loads": "1",
+      "mainX": 0,
+      "node": "1",
+      "pageX": 0,
+      "path": "#/watch",
+      "paused": true,
+      "played": [
+        [
+          0,
+          11.648279
+        ]
+      ],
+      "source": "https://pub-f665986a5b01479a85a9d9a598da084d.r2.dev/%E5%81%8F%E8%A6%8B%E5%9B%9E%E6%94%B6%E7%AB%99-%E8%B3%87%E5%B7%A5_20261208201405.mp4",
+      "time": 11.648279,
+      "title": "資訊工程學系",
+      "videos": 1,
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    {
+      "label": "paused-after-modal-and-resize",
+      "actions": [
+        {
+          "disabled": true,
+          "text": "觀看完畢後繼續"
+        }
+      ],
+      "ended": false,
+      "font": "32px",
+      "loads": "1",
+      "mainX": 0,
+      "node": "1",
+      "pageX": 0,
+      "path": "#/watch",
+      "paused": true,
+      "played": [
+        [
+          0,
+          11.648279
+        ]
+      ],
+      "source": "https://pub-f665986a5b01479a85a9d9a598da084d.r2.dev/%E5%81%8F%E8%A6%8B%E5%9B%9E%E6%94%B6%E7%AB%99-%E8%B3%87%E5%B7%A5_20261208201405.mp4",
+      "time": 11.648279,
+      "title": "資訊工程學系",
+      "videos": 1,
+      "viewport": [
+        1194,
+        834
+      ]
+    },
+    {
+      "label": "paused-restored-portrait",
+      "actions": [
+        {
+          "disabled": true,
+          "text": "觀看完畢後繼續"
+        }
+      ],
+      "ended": false,
+      "font": "16px",
+      "loads": "1",
+      "mainX": 0,
+      "node": "1",
+      "pageX": 0,
+      "path": "#/watch",
+      "paused": true,
+      "played": [
+        [
+          0,
+          11.648279
+        ]
+      ],
+      "source": "https://pub-f665986a5b01479a85a9d9a598da084d.r2.dev/%E5%81%8F%E8%A6%8B%E5%9B%9E%E6%94%B6%E7%AB%99-%E8%B3%87%E5%B7%A5_20261208201405.mp4",
+      "time": 11.648279,
+      "title": "資訊工程學系",
+      "videos": 1,
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    {
+      "label": "continued-after-resize",
+      "actions": [
+        {
+          "disabled": true,
+          "text": "觀看完畢後繼續"
+        }
+      ],
+      "ended": false,
+      "font": "16px",
+      "loads": "1",
+      "mainX": 0,
+      "node": "1",
+      "pageX": 0,
+      "path": "#/watch",
+      "paused": false,
+      "played": [
+        [
+          0,
+          11.674915
+        ]
+      ],
+      "source": "https://pub-f665986a5b01479a85a9d9a598da084d.r2.dev/%E5%81%8F%E8%A6%8B%E5%9B%9E%E6%94%B6%E7%AB%99-%E8%B3%87%E5%B7%A5_20261208201405.mp4",
+      "time": 11.674915,
+      "title": "資訊工程學系",
+      "videos": 1,
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    {
+      "label": "naturally-completed-portrait",
+      "actions": [
+        {
+          "disabled": false,
+          "text": "寫下新的想法寫下現在的想法"
+        }
+      ],
+      "ended": true,
+      "font": "16px",
+      "loads": "1",
+      "mainX": 0,
+      "node": "1",
+      "pageX": 0,
+      "path": "#/watch",
+      "paused": true,
+      "played": [
+        [
+          0,
+          43.669333
+        ]
+      ],
+      "source": "https://pub-f665986a5b01479a85a9d9a598da084d.r2.dev/%E5%81%8F%E8%A6%8B%E5%9B%9E%E6%94%B6%E7%AB%99-%E8%B3%87%E5%B7%A5_20261208201405.mp4",
+      "time": 43.669333,
+      "title": "資訊工程學系",
+      "videos": 1,
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    {
+      "label": "completed-wide",
+      "actions": [
+        {
+          "disabled": false,
+          "text": "寫下新的想法寫下現在的想法"
+        }
+      ],
+      "ended": true,
+      "font": "16px",
+      "loads": "1",
+      "mainX": 0,
+      "node": "1",
+      "pageX": 0,
+      "path": "#/watch",
+      "paused": true,
+      "played": [
+        [
+          0,
+          43.669333
+        ]
+      ],
+      "source": "https://pub-f665986a5b01479a85a9d9a598da084d.r2.dev/%E5%81%8F%E8%A6%8B%E5%9B%9E%E6%94%B6%E7%AB%99-%E8%B3%87%E5%B7%A5_20261208201405.mp4",
+      "time": 43.669333,
+      "title": "資訊工程學系",
+      "videos": 1,
+      "viewport": [
+        1194,
+        834
+      ]
+    },
+    {
+      "label": "completed-restored-portrait",
+      "actions": [
+        {
+          "disabled": false,
+          "text": "寫下新的想法寫下現在的想法"
+        }
+      ],
+      "ended": true,
+      "font": "16px",
+      "loads": "1",
+      "mainX": 0,
+      "node": "1",
+      "pageX": 0,
+      "path": "#/watch",
+      "paused": true,
+      "played": [
+        [
+          0,
+          43.669333
+        ]
+      ],
+      "source": "https://pub-f665986a5b01479a85a9d9a598da084d.r2.dev/%E5%81%8F%E8%A6%8B%E5%9B%9E%E6%94%B6%E7%AB%99-%E8%B3%87%E5%B7%A5_20261208201405.mp4",
+      "time": 43.669333,
+      "title": "資訊工程學系",
+      "videos": 1,
+      "viewport": [
+        390,
+        844
+      ]
+    }
+  ]
+}
