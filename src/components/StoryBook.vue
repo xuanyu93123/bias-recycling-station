@@ -2,11 +2,11 @@
 import pages from '../assets/figma/book-mobile-pages.svg'
 import cover from '../assets/figma/book-front.svg'
 defineProps({
-  index: { type: [String, Number], default: '01' },
-  student: { type: String, default: '子安' },
-  department: { type: String, default: '服務科學\n研究所' },
-  title: { type: String, default: '每次介紹系所，\n都要從頭解釋的人' },
-  color: { type: String, default: 'yellow', validator: value => ['yellow', 'sky', 'orange', 'green'].includes(value) },
+  index: { type: [String, Number], required: true },
+  student: { type: String, required: true },
+  department: { type: String, required: true },
+  title: { type: String, required: true },
+  color: { type: String, required: true, validator: value => ['yellow', 'sky', 'orange', 'green'].includes(value) },
 })
 </script>
 
