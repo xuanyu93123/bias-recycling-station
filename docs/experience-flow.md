@@ -7,7 +7,7 @@
 - `src/composables/experience.js`：建立可隔離測試的狀態機；`useExperience.js` 為正式 App 共用單一 instance。
 - `src/router/experienceRoutes.js`：正式路徑；`experienceNavigation.js` 提供守衛、動作導航、頁面離開及 BFCache 還原處理。
 - `ExperienceShell.vue`：共用頁首結束入口與確認視窗，現有 StoriesView 已接入。首頁開始改用狀態動作。
-- `/stories/:id`、`/before`、`/watch`、`/after`、`/recycle-share`、`/done` 已註冊且受守衛保護，畫面暫用準備頁；正式選書／介紹、書寫／完成、播放器由 DEV-06／07／08 實作。
+- `/stories/:id`、`/before`、`/watch`、`/after`、`/recycle-share`、`/done` 已註冊且受守衛保護；選書／介紹、書寫／完成、播放器已由 DEV-06／07／08 接入。正式媒體與 iOS 實機驗收仍依交付紀錄追蹤。
 
 五故事仍讀取 DEV-04 的同一份目錄。正式媒體尚未驗收，`enabled` 全為 false，產品中不開放假影片或測試解鎖入口。測試內注入的上架目錄僅存在 `tests/`，未更改正式設定，也不會打包進網站。
 
@@ -57,7 +57,7 @@ DEV-08 在 watch 掛載時呼叫 `experience.createPlaybackSession()`，取得�
 
 `session.complete({ ended: true, durationSeconds })` 只在本輪 playing 且未開確認時接受，須有真實結束事件與已回報的完整連續觀看範圍。尾端容許 1% 且最多 0.25 秒的時間精度差；不接受 3 秒計時、只有 ended、無效片長或未完整範圍。完成只解鎖，不自動導航；使用者再按 writeReframe 才離開 watch。
 
-此介面是流程層對播放器的契約；DEV-08 仍須以實際影片事件驗證連續範圍，不能直接將 currentTime 當成 watchedUntil。DEV-09 接實際確認前暫停／取消恢復及背景鎖屏；DEV-10 接重試與逾時（`retryCount` 本次僅保留初始／重設欄位）。實際音訊與平台驗收仍待播放器接入，本次清理測試使用資源替身。
+DEV-08 已由 `videoPlayback.js` 接入此契約，`watchProgress.js` 交叉檢查實際 played 連續範圍、當下位置與正常速度的位移，不能直接將 currentTime 當成 watchedUntil。確認與背景中斷先保守暫停；DEV-09 再依開窗前狀態恢復並補鎖屏實測，DEV-10 接重試與逾時（retryCount 目前僅保留初始／重設欄位）。資工測試片已在真實網站完成整段瀏覽器驗證，iOS 實機與有聲人工驗收仍待補，詳見 [DEV-08](dev-08-progress.md)。
 
 ## 驗證與可重現結果
 

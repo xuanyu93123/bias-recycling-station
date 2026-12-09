@@ -5,8 +5,8 @@ import StoryIntroView from '../views/StoryIntroView.vue'
 import PaperWritingView from '../views/PaperWritingView.vue'
 import RecycleShareView from '../views/RecycleShareView.vue'
 import DoneView from '../views/DoneView.vue'
+import WatchView from '../views/WatchView.vue'
 import NotFoundView from '../views/NotFoundView.vue'
-import FlowPendingView from '../views/FlowPendingView.vue'
 import { useExperience } from '../composables/useExperience.js'
 import { experienceRoutes } from './experienceRoutes.js'
 import { installExperienceGuard, installExperienceLifecycle } from './experienceNavigation.js'
@@ -25,10 +25,11 @@ const router = createRouter({
         stories: { component: StoriesView },
         'story-intro': { component: StoryIntroView },
         before: { component: PaperWritingView, props: { kind: 'bias' } },
+        watch: { component: WatchView },
         after: { component: PaperWritingView, props: { kind: 'reframe' } },
         'recycle-share': { component: RecycleShareView },
         done: { component: DoneView },
-      }[route.name] ?? { component: FlowPendingView }),
+      }[route.name]),
     })),
     ...(import.meta.env.VITE_ENABLE_MEDIA_CHECK === 'true' ? [{
       path: '/media-check',

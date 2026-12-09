@@ -1,0 +1,107 @@
+<script setup>
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import ExperienceShell from '../components/ExperienceShell.vue'
+import BaseButton from '../components/BaseButton.vue'
+import StepBadge from '../components/StepBadge.vue'
+import check from '../assets/figma/check.svg'
+import { useExperience } from '../composables/useExperience.js'
+import { useExperienceNavigation } from '../composables/useExperienceNavigation.js'
+import { createVideoPlayback } from '../lib/videoPlayback.js'
+
+const experience = useExperience()
+const { state, selectedStory } = experience
+const navigation = useExperienceNavigation()
+const video = ref(null)
+const active = computed(() => ['playing', 'buffering'].includes(state.videoStatus))
+const canPlay = computed(() => ['ready', 'paused', 'playing', 'buffering'].includes(state.videoStatus))
+const statusText = computed(() => ({
+  idle: '影片載入中，請稍候。', loading: '影片載入中，請稍候。', ready: '點一下開始播放。',
+  playing: '影片播放中 · 可暫停，無法快轉', paused: '影片已暫停，請按繼續播放。',
+  buffering: '影片緩衝中，請稍候。', error: state.videoError,
+})[state.videoStatus] || '')
+let session
+let controller
+onMounted(() => {
+  session = experience.createPlaybackSession()
+  if (session && video.value) controller = createVideoPlayback({ media: video.value, session, source: selectedStory.value?.videoUrl })
+})
+const stopWatchingExit = watch(() => state.exitConfirmOpen, value => controller?.setBlocked(value), { flush: 'sync' })
+onBeforeUnmount(() => { stopWatchingExit(); controller?.dispose(); session?.dispose() })
+</script>
+
+<template>
+  <ExperienceShell sky fit-content>
+    <section class="watch" aria-labelledby="watch-title">
+      <div class="watch__body">
+        <header class="watch__heading">
+          <StepBadge>03 / 聽故事</StepBadge>
+          <h1 id="watch-title">{{ selectedStory?.departmentName }}</h1>
+        </header>
+        <div class="watch__media">
+          <video ref="video" :poster="selectedStory?.posterUrl || undefined" :aria-label="`${selectedStory?.departmentName}的故事影片`"
+            playsinline webkit-playsinline preload="metadata" crossorigin="anonymous" tabindex="-1"
+            controlslist="nodownload nofullscreen noremoteplayback" disablepictureinpicture disableremoteplayback
+            @contextmenu.prevent @dblclick.prevent />
+        </div>
+        <div class="watch__controls" :class="{ 'watch__controls--complete': state.videoCompleted }">
+          <p v-if="state.videoCompleted" class="watch__complete" role="status"><span aria-hidden="true"><img :src="check" alt="" /></span>故事已播放完畢</p>
+          <template v-else>
+            <BaseButton class="watch__toggle" variant="secondary" :disabled="!canPlay" @click="active ? controller?.pause() : controller?.play()">
+              {{ active ? '暫停' : state.videoStatus === 'paused' ? '繼續播放' : '開始播放' }}
+            </BaseButton>
+            <p class="watch__status" :role="state.videoStatus === 'error' ? 'alert' : 'status'">
+              <template v-if="state.videoStatus === 'playing'"><span class="mobile-copy">可暫停，無法快轉</span><span class="tablet-copy">{{ statusText }}</span></template>
+              <template v-else>{{ statusText }}</template>
+            </p>
+          </template>
+        </div>
+        <p v-if="!state.videoCompleted" class="watch__instruction">請把故事聽完，再繼續下一步。</p>
+      </div>
+    </section>
+    <template #actions>
+      <BaseButton :disabled="!state.videoCompleted" @click="navigation.writeReframe">
+        <template v-if="state.videoCompleted"><span class="mobile-copy">寫下新的想法</span><span class="tablet-copy">寫下現在的想法</span></template>
+        <template v-else>觀看完畢後繼續</template>
+      </BaseButton>
+    </template>
+  </ExperienceShell>
+</template>
+
+<style scoped>
+.watch { display: flex; flex-direction: column; min-height: 100%; padding-top: max(0px, calc((100cqh - 100cqw * 9 / 16 - 250px) / 2)); }
+.watch__body { display: flex; flex-direction: column; gap: 16px; }
+.watch__heading { display: flex; flex-direction: column; gap: 16px; }
+.watch :deep(.step-badge) { height: 32px; padding: 4px 12px; border-radius: 3px; }
+.watch h1 { font-size: 20px; font-weight: 900; line-height: 1.45; }
+.watch__media { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border: 2px solid var(--color-ink); border-radius: 12px; background: var(--color-ink); }
+.watch video { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.watch__controls { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; }
+.watch__controls--complete { align-items: flex-start; }
+.watch__toggle { flex: 0 0 120px; }
+.watch__status { font-size: 14px; font-weight: 500; line-height: 1.45; }
+.watch__complete { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 700; line-height: 1.45; }
+.watch__complete span { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; }
+.watch__instruction { min-height: 23px; font-size: 16px; font-weight: 500; line-height: 1.45; }
+@media (max-width: 1023px) {
+  @container flow-content (max-height: 480px) {
+    .watch__body, .watch__heading { gap: 12px; }
+  }
+  @container flow-content (max-height: 380px) {
+    .watch__body, .watch__heading { gap: 8px; }
+    .watch h1 { font-size: 18px; }
+    .watch__status { font-size: 13px; }
+    .watch__instruction { font-size: 14px; }
+  }
+}
+@media (min-width: 1024px) {
+  .watch { padding-top: 0; }
+  .watch__body { gap: 12px; }
+  .watch__heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .watch__media { align-self: center; width: min(920px, calc((100cqh - 64px) * 16 / 9)); border-width: 3px; border-radius: 18px; box-shadow: 6px 7px 0 var(--color-ink); }
+  .watch__toggle { min-height: 52px; flex-basis: 132px; padding: 8px 16px; }
+  .watch__status, .watch__complete { font-size: 16px; font-weight: 500; line-height: 1.55; }
+  .watch__complete span { display: none; }
+  .watch__controls--complete { align-items: center; }
+  .watch__instruction { display: none; }
+}
+</style>
