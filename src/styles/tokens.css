@@ -1,0 +1,26 @@
+:root {
+  --color-ink: #161616;
+  --color-muted: #373737;
+  --color-paper: #fff6d8;
+  --color-white: #fff;
+  --color-sky: #a9d6ee;
+  --color-yellow: #ffe14d;
+  --color-green: #4daa57;
+  --color-orange: #f26635;
+  --color-bias: #c5d1da;
+  --color-reframe: #fbfba3;
+  --font-brand: 'Noto Sans TC Variable', 'Noto Sans TC', sans-serif;
+  --space-1: 8px;
+  --space-2: 12px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 40px;
+  --space-7: 48px;
+  --radius-small: 6px;
+  --radius-book: 8px;
+  --radius-button: 12px;
+  --radius-card: 16px;
+  --radius-dialog: 20px;
+  --border-ink: 3px solid var(--color-ink);
+}

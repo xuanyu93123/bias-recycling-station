@@ -1,6 +1,8 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, ref } from 'vue'
 import { probeMediaRange, validateMediaUrl } from '../lib/mediaProbe'
+import AppShell from '../components/AppShell.vue'
+import BaseButton from '../components/BaseButton.vue'
 
 const enteredUrl = ref(import.meta.env.VITE_TEST_VIDEO_URL || '')
 const sourceUrl = ref('')
@@ -110,6 +112,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
+  <AppShell>
   <section class="media-check" aria-labelledby="check-title">
     <p class="eyebrow">DEV-02・內部測試</p>
     <h1 id="check-title">影片相容性測試</h1>
@@ -118,8 +121,8 @@ onBeforeUnmount(() => {
       <label for="video-url">R2 公開 HTTPS 影片網址</label>
       <input id="video-url" v-model="enteredUrl" type="url" required autocomplete="off" placeholder="https://你的影片網域/cs-v1.mp4" />
       <div class="test-actions">
-        <button class="button button-primary" type="submit">載入影片</button>
-        <button class="button" type="button" :disabled="checking || !sourceUrl" @click="checkRange">{{ checking ? '檢查中…' : '檢查目前影片分段讀取' }}</button>
+        <BaseButton type="submit">載入影片</BaseButton>
+        <BaseButton variant="secondary" :disabled="checking || !sourceUrl" @click="checkRange">{{ checking ? '檢查中…' : '檢查目前影片分段讀取' }}</BaseButton>
       </div>
     </form>
     <p v-if="error" class="test-error" role="alert">{{ error }}</p>
@@ -131,8 +134,8 @@ onBeforeUnmount(() => {
     </div>
     <p role="status">{{ status }}</p>
     <div class="test-actions">
-      <button class="button button-primary" type="button" :disabled="!canPlay" @click="playVideo">播放／繼續</button>
-      <button class="button" type="button" :disabled="!canPlay" @click="video.pause()">暫停</button>
+      <BaseButton :disabled="!canPlay" @click="playVideo">播放／繼續</BaseButton>
+      <BaseButton variant="secondary" :disabled="!canPlay" @click="video.pause()">暫停</BaseButton>
     </div>
     <p v-if="probe">HTTP {{ probe.status }}；{{ probe.rangeVerified ? '已確認 206 分段讀取' : '尚未確認分段讀取，請檢查回應與 CORS ExposeHeaders' }}</p>
     <details>
@@ -140,16 +143,16 @@ onBeforeUnmount(() => {
       <pre>{{ resultText }}</pre>
     </details>
   </section>
+  </AppShell>
 </template>
 
 <style scoped>
 .media-check { width: 100%; max-width: 900px; margin: 0 auto; padding: 40px 0; min-width: 0; }
 h1 { font-size: clamp(30px, 5vw, 48px); }
 .media-url-form { display: grid; gap: 12px; margin: 24px 0; }
-input { width: 100%; min-width: 0; padding: 12px; border: 2px solid var(--ink); border-radius: 8px; font: inherit; background: white; }
+input { width: 100%; min-width: 0; padding: 12px; border: 2px solid var(--color-ink); border-radius: 8px; font: inherit; background: white; }
 .test-actions { display: flex; flex-wrap: wrap; gap: 16px; }
-.button { font-size: 17px; cursor: pointer; }
-.button:disabled { opacity: .5; cursor: default; }
+.test-actions :deep(.button) { font-size: 17px; }
 .test-video-frame { background: #171717; border-radius: 12px; overflow: hidden; aspect-ratio: 16/9; }
 video { width: 100%; height: 100%; object-fit: contain; display: block; }
 .test-error { color: #8d1f1f; }

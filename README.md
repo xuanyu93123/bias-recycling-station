@@ -4,7 +4,7 @@
 
 ## 專案狀態
 
-DEV-01 基礎專案：Vue 3＋Vite＋JavaScript、Vue Router hash 路由，以及首頁／故事準備頁的基礎骨架。正式 Figma 畫面、五故事資料、流程守衛與播放器依後續 issues 實作；目前沒有可播放影片。
+Vue 3＋Vite＋JavaScript 與 Vue Router hash 路由。DEV-03 已依 Figma 套用正式首頁、去背 logo、品牌樣式及書本／紙條／確認視窗等共用元件。故事選擇頁仍為準備畫面；五故事資料、完整流程守衛與正式播放器依後續 issues 實作。
 
 手機和平板共用一套程式，以可用寬度調整排版。兩者皆需連網，影片由 Cloudflare R2 提供。已確認將 repo 公開，網站採 GitHub Pages；R2／正式網域等其餘前置事項仍由 PM-01 追蹤。
 
@@ -59,11 +59,12 @@ CI 範例位於 [docs/examples/build.yml](docs/examples/build.yml)，具備 GitH
 ```text
 src/
   main.js                 Vue 啟動入口
-  App.vue                 共用頁面外框
+  App.vue                 路由入口與跳至內容
   router/index.js         hash 路由
-  components/             共用元件
+  components/             AppShell 與品牌共用元件
+  assets/figma/           Figma 原始圖像與 SVG
   views/                  頁面
-  styles/main.css         基礎響應式樣式
+  styles/                 品牌 tokens 與基礎響應式樣式
 public/                   不經轉換的靜態素材
 docs/                     規格、排程與工作紀錄
 vite.config.js            Vite 及部署 base 設定
@@ -76,6 +77,8 @@ vite.config.js            Vite 及部署 base 設定
 - [GitHub 任務索引](docs/issues.md)
 - [DEV-01 驗證與交付紀錄](docs/dev-01-validation.md)
 - [DEV-02 影片測試與 R2 設定](docs/dev-02-media-check.md)
+- [DEV-03 共用元件與素材說明](docs/ui-components.md)
+- [DEV-03 驗證與交付紀錄](docs/dev-03-validation.md)
 - [Figma prototype](https://www.figma.com/design/a7SPEXc7bsTLiuoKH5uJt3)
 
 ## 本次範圍
