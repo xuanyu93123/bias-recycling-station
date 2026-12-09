@@ -65,12 +65,11 @@ onBeforeUnmount(() => { stopWatchingExit?.(); controller?.dispose(); session?.di
             </BaseButton>
             <p class="watch__status" :role="state.videoStatus === 'error' ? 'alert' : 'status'">
               <template v-if="state.videoStatus === 'playing'"><span class="mobile-copy">可暫停，無法快轉</span><span class="tablet-copy">{{ statusText }}</span></template>
-              <template v-else>{{ statusText }}</template>
+              <template v-else>{{ state.videoNotice || statusText }}</template>
             </p>
           </template>
         </div>
         <p v-if="failed" class="watch__failure-detail mobile-copy">如果仍無法播放，請現場工作人員協助。</p>
-        <p v-else-if="state.videoNotice" class="watch__notice" role="status">{{ state.videoNotice }}</p>
         <p v-else-if="!state.videoCompleted && state.videoStatus !== 'loading'" class="watch__instruction">請把故事聽完，再繼續下一步。</p>
       </div>
     </section>
@@ -101,7 +100,7 @@ onBeforeUnmount(() => { stopWatchingExit?.(); controller?.dispose(); session?.di
 .watch__message h2 { font-size: 22px; font-weight: 900; line-height: 1.45; }
 .watch__message p { font-size: 14px; font-weight: 500; line-height: 1.45; }
 .watch__error-copy { font-size: 17px; font-weight: 500; line-height: 1.45; }
-.watch__failure-detail, .watch__notice { font-size: 14px; font-weight: 500; line-height: 1.45; }
+.watch__failure-detail { font-size: 14px; font-weight: 500; line-height: 1.45; }
 .watch__exit { display: none; }
 .watch__controls { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; }
 .watch__controls--complete { align-items: flex-start; }
@@ -135,7 +134,7 @@ onBeforeUnmount(() => { stopWatchingExit?.(); controller?.dispose(); session?.di
   .watch__message h2 { font-size: 32px; }
   .watch__message p { font-size: 20px; }
   .watch__error-copy { font-size: 18px; text-align: center; width: 100%; }
-  .watch__failure-detail, .watch__notice { font-size: 16px; text-align: center; }
-  .watch__exit { display: inline-flex; }
+  .watch__failure-detail { font-size: 16px; text-align: center; }
+  .watch__exit { display: inline-flex; --action-min-width: 220px; }
 }
 </style>

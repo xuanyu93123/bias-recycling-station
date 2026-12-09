@@ -521,6 +521,10 @@ test('loading times out only after 20 uninterrupted seconds; only actual media p
   media.emit('progress')
   timers.tick(19_999)
   assert.equal(experience.state.videoStatus, 'loading')
+  media.bufferRanges = [[1, 2]] // Eviction can keep the buffer length constant while new media arrives.
+  media.emit('progress')
+  timers.tick(19_999)
+  assert.equal(experience.state.videoStatus, 'loading')
   timers.tick(1)
   assert.equal(experience.state.videoStatus, 'error')
   controller.dispose()
@@ -671,7 +675,7 @@ test('retry cannot bridge a newly unwatched gap or accept a synthetic completion
 })
 
 test('unseekable or changed media explicitly restarts from zero and discards the old viewing prefix', async () => {
-  for (const cause of ['unseekable', 'changed-duration', 'seek-throws']) {
+  for (const cause of ['unseekable', 'changed-duration', 'seek-throws', 'seek-clamped']) {
     const { experience, media, controller, advance } = fixture()
     await controller.play()
     advance(3, 3000)
@@ -682,6 +686,10 @@ test('unseekable or changed media explicitly restarts from zero and discards the
     if (cause === 'seek-throws') {
       let position = 0
       Object.defineProperty(media, 'currentTime', { get: () => position, set: value => { if (value > 0) throw new Error('no seek'); position = value } })
+    }
+    if (cause === 'seek-clamped') {
+      let position = 0
+      Object.defineProperty(media, 'currentTime', { get: () => position, set: value => { position = value > 0 ? value - 0.1 : 0 } })
     }
     reloadReady(media)
     assert.equal(media.currentTime, 0, cause)
@@ -747,6 +755,25 @@ test('recovery waits for asynchronous seeking, can be interrupted by confirmatio
   assert.equal(media.plays, 1)
   assert.equal(timers.pending, 0)
   controller.dispose()
+})
+
+test('a resource that cannot even return to zero stays retryable instead of silently skipping its beginning', async () => {
+  const { experience, media, controller, advance } = fixture()
+  await controller.play()
+  advance(3, 3000)
+  media.emit('error')
+  controller.retry()
+  media.seekRanges = []
+  Object.defineProperty(media, 'currentTime', { get: () => 5, set() {} })
+  reloadReady(media)
+  assert.equal(experience.state.videoStatus, 'error')
+  assert.match(experience.state.videoError, /位置無法恢復/)
+  assert.equal(experience.state.videoCompleted, false)
+  assert.equal(media.paused, true)
+  assert.equal(controller.retry(), true)
+  experience.requestExit()
+  experience.confirmExit()
+  assert.equal(experience.state.currentStep, 'home')
 })
 
 test('failed restoration can time out and retry again without losing the verified position', async () => {

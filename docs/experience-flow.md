@@ -57,7 +57,7 @@ DEV-08 在 watch 掛載時呼叫 `experience.createPlaybackSession()`，取得�
 
 `session.complete({ ended: true, durationSeconds })` 只在本輪 playing 且未開確認時接受，須有真實結束事件與已回報的完整連續觀看範圍。尾端容許 1% 且最多 0.25 秒的時間精度差；不接受 3 秒計時、只有 ended、無效片長或未完整範圍。完成只解鎖，不自動導航；使用者再按 writeReframe 才離開 watch。
 
-DEV-08 已由 `videoPlayback.js` 接入此契約，`watchProgress.js` 交叉檢查實際 played 連續範圍、當下位置與正常速度的位移，不能直接將 currentTime 當成 watchedUntil。DEV-09 以 `bindPlaybackExit` 在確認前同步暫停、關閉後依原狀恢復；背景／失焦／凍結會撤銷自動恢復，回來等使用者手動繼續。DEV-10 再接重試與逾時（retryCount 目前僅保留初始／重設欄位）。實機驗收依 [DEV-08](dev-08-progress.md)／[DEV-09](dev-09-progress.md) 追蹤。
+DEV-08 已由 `videoPlayback.js` 接入此契約，`watchProgress.js` 交叉檢查實際 played 連續範圍、當下位置與正常速度的位移，不能直接將 currentTime 當成 watchedUntil。DEV-09 以 `bindPlaybackExit` 在確認前同步暫停、關閉後依原狀恢復；背景／失焦／凍結會撤銷自動恢復，回來等使用者手動繼續。DEV-10 已接前景載入／緩衝 20 秒無進展逾時與同源重試；session 的 beginRetry 更新次數，僅在確定無法恢復且提示從頭時清除觀看前綴。實機驗收依 [DEV-08](dev-08-progress.md)／[DEV-09](dev-09-progress.md)／[DEV-10](dev-10-progress.md) 追蹤。
 
 ## 驗證與可重現結果
 

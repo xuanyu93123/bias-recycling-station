@@ -24,6 +24,7 @@ export function createVideoPlayback({ media, session, source, visibility = docum
   let recovery = null
   let observedReady = 0
   let observedBuffer = 0
+  let observedBufferEnd = 0
   let observedPosition = 0
 
   const current = () => !disposed && !completed && session.isCurrent()
@@ -55,15 +56,24 @@ export function createVideoPlayback({ media, session, source, visibility = docum
   }
   function mediaProgress() {
     let buffered = 0
-    for (let i = 0; i < (media.buffered?.length ?? 0); i += 1) buffered += media.buffered.end(i) - media.buffered.start(i)
+    let bufferEnd = 0
+    for (let i = 0; i < (media.buffered?.length ?? 0); i += 1) {
+      buffered += media.buffered.end(i) - media.buffered.start(i)
+      bufferEnd = Math.max(bufferEnd, media.buffered.end(i))
+    }
     const position = playRequested && !media.seeking && !media.paused ? media.currentTime : observedPosition
-    if (media.readyState > observedReady || buffered > observedBuffer + 0.001 || position > observedPosition + 0.001) wait.progress()
+    if (media.readyState > observedReady || buffered > observedBuffer + 0.001 || bufferEnd > observedBufferEnd + 0.001 || position > observedPosition + 0.001) wait.progress()
     observedReady = Math.max(observedReady, media.readyState)
     observedBuffer = Math.max(observedBuffer, buffered)
+    observedBufferEnd = Math.max(observedBufferEnd, bufferEnd)
     observedPosition = Math.max(observedPosition, position)
   }
   function finishRecovery() {
     if (!recovery || media.seeking || media.readyState < 2) return
+    if (!Number.isFinite(media.currentTime) || Math.abs(media.currentTime - recovery.target) >= 0.05) {
+      fail('影片位置無法恢復，請重試，或請現場工作人員協助。')
+      return
+    }
     started = recovery.target > 0
     recovery = null
     setStatus(started ? 'paused' : 'ready')
@@ -106,7 +116,7 @@ export function createVideoPlayback({ media, session, source, visibility = docum
     progress = createWatchProgress(recovery.target)
     correcting = false
     lastError = null
-    observedReady = observedBuffer = observedPosition = 0
+    observedReady = observedBuffer = observedBufferEnd = observedPosition = 0
     setStatus('loading')
     media.pause()
     try {

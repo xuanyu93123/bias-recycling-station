@@ -1,7 +1,7 @@
 const rangeTolerance = 0.05
 const sampleTolerance = 0.25
 
-/** Browser played ranges, joined only from the beginning; buffered/seekable are not viewing evidence. */
+/** Native ranges join only to an already verified prefix (initially zero); buffered/seekable are not viewing evidence. */
 export function continuousPlayedUntil(ranges, verifiedPrefix = 0) {
   let until = verifiedPrefix
   for (const [start, end] of ranges) {
