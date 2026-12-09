@@ -6,11 +6,11 @@ import { useExperienceNavigation } from '../composables/useExperienceNavigation.
 
 const experience = useExperience()
 const navigation = useExperienceNavigation()
-defineProps({ desktopActions: Boolean, sky: Boolean, green: Boolean, stackActions: Boolean, fitContent: Boolean })
+defineProps({ desktopActions: Boolean, sky: Boolean, green: Boolean, stackActions: Boolean, fitContent: Boolean, stableScrollbar: Boolean })
 </script>
 
 <template>
-  <AppShell :sky="sky" :green="green" :stack-actions="stackActions" :fit-content="fitContent" :desktop-actions="desktopActions" :can-exit="!['home', 'done'].includes(experience.state.currentStep)" @exit="experience.requestExit">
+  <AppShell :sky="sky" :green="green" :stack-actions="stackActions" :fit-content="fitContent" :stable-scrollbar="stableScrollbar" :desktop-actions="desktopActions" :can-exit="!['home', 'done'].includes(experience.state.currentStep)" @exit="experience.requestExit">
     <slot />
     <template v-if="$slots.actions" #actions><slot name="actions" /></template>
   </AppShell>

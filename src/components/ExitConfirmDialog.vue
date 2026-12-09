@@ -61,18 +61,18 @@ onBeforeUnmount(() => { if (dialog.value?.open) dialog.value.close() })
 </template>
 
 <style scoped>
-.exit-dialog { width: min(350px, calc(100% - 40px)); margin: auto; padding: 24px 20px; border: 2px solid var(--color-ink); border-radius: 16px; background: var(--color-paper); color: var(--color-ink); box-shadow: 3px 4px 0 var(--color-ink); overflow-y: auto; max-height: calc(100svh - 40px); }
+.exit-dialog { width: 350px; max-width: calc(100vw - max(20px, env(safe-area-inset-left)) - max(20px, env(safe-area-inset-right))); margin: auto; padding: 24px 20px; border: 2px solid var(--color-ink); border-radius: 16px; background: var(--color-paper); color: var(--color-ink); box-shadow: 3px 4px 0 var(--color-ink); overflow-y: auto; max-height: calc(100svh - max(20px, env(safe-area-inset-top)) - max(20px, env(safe-area-inset-bottom))); }
 .exit-dialog::backdrop { background: #6e6a71; }
-.exit-dialog__eyebrow { margin-bottom: 16px; font-size: 13px; font-weight: 700; line-height: 1.45; }
-.exit-dialog__title { margin-bottom: 16px; font-size: 28px; font-weight: 900; line-height: 1.45; }
-.exit-dialog__description { margin-bottom: 16px; font-size: 16px; font-weight: 500; line-height: 1.45; }
+.exit-dialog__eyebrow { margin-bottom: 16px; font-size: 0.8125rem; font-weight: 700; line-height: 1.45; }
+.exit-dialog__title { margin-bottom: 16px; font-size: 1.75rem; font-weight: 900; line-height: 1.45; }
+.exit-dialog__description { margin-bottom: 16px; font-size: 1rem; font-weight: 500; line-height: 1.45; }
 .exit-dialog__actions { display: flex; flex-direction: column; gap: 16px; }
 @media (min-width: 1024px) {
-  .exit-dialog { width: 650px; padding: 48px; border-width: 3px; border-radius: 20px; box-shadow: 6px 7px 0 var(--color-ink); }
+  .exit-dialog { width: 650px; padding: 48px; border-width: 3px; border-radius: 20px; box-shadow: 6px 7px 0 var(--color-ink); scrollbar-gutter: stable both-edges; }
   .exit-dialog::backdrop { background: rgb(48 44 53 / .7); }
-  .exit-dialog__eyebrow { margin-bottom: 24px; font-size: 14px; font-weight: 500; line-height: 1.55; }
-  .exit-dialog__title { margin-bottom: 24px; font-size: 32px; line-height: 1.55; }
-  .exit-dialog__description { margin-bottom: 24px; font-size: 20px; font-weight: 400; line-height: 1.55; }
+  .exit-dialog__eyebrow { margin-bottom: 24px; font-size: 0.875rem; font-weight: 500; line-height: 1.55; }
+  .exit-dialog__title { margin-bottom: 24px; font-size: 2rem; line-height: 1.55; }
+  .exit-dialog__description { margin-bottom: 24px; font-size: 1.25rem; font-weight: 400; line-height: 1.55; }
   .exit-dialog__actions { padding-top: 16px; flex-direction: row; justify-content: center; gap: 32px; }
   .exit-dialog__actions :deep(.button) { width: 240px; flex-shrink: 0; }
   .exit-dialog__cancel { background: var(--color-white); }

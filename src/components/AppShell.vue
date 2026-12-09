@@ -1,12 +1,12 @@
 <script setup>
 import BrandHeader from './BrandHeader.vue'
 import LibraryLogo from './LibraryLogo.vue'
-defineProps({ home: Boolean, canExit: Boolean, desktopActions: Boolean, sky: Boolean, green: Boolean, stackActions: Boolean, fitContent: Boolean })
+defineProps({ home: Boolean, canExit: Boolean, desktopActions: Boolean, sky: Boolean, green: Boolean, stackActions: Boolean, fitContent: Boolean, stableScrollbar: Boolean })
 defineEmits(['exit'])
 </script>
 
 <template>
-  <div class="app-shell" :class="{ 'app-shell--home': home, 'app-shell--desktop-actions': desktopActions, 'app-shell--sky': sky, 'app-shell--green': green, 'app-shell--stack-actions': stackActions, 'app-shell--fit-content': fitContent }">
+  <div class="app-shell" :class="{ 'app-shell--home': home, 'app-shell--desktop-actions': desktopActions, 'app-shell--sky': sky, 'app-shell--green': green, 'app-shell--stack-actions': stackActions, 'app-shell--fit-content': fitContent, 'app-shell--stable-scrollbar': stableScrollbar }">
     <BrandHeader :home="home" :can-exit="canExit" @exit="$emit('exit')" />
     <main id="main-content" class="shell-content" tabindex="-1"><slot /></main>
     <footer class="shell-footer">
@@ -24,8 +24,10 @@ defineEmits(['exit'])
 .shell-content { flex: 1; min-height: 0; min-width: 0; overflow-y: auto; overflow-x: hidden; outline-offset: -3px; }
 /* Query the space left after the header/footer, including preview and safe-area insets. */
 .app-shell--fit-content .shell-content { container: flow-content / size; }
+.app-shell--stable-scrollbar .shell-content { scrollbar-gutter: stable; }
 .shell-footer { display: flex; flex-direction: column-reverse; align-items: center; gap: 12px; flex-shrink: 0; }
 .shell-actions { width: 100%; display: flex; gap: 16px; }
+.shell-content > *, .shell-actions > * { min-width: 0; }
 .shell-actions :deep(.button) { flex: 1; }
 .app-shell--stack-actions .shell-actions { flex-direction: column; gap: 12px; }
 .app-shell--desktop-actions .shell-actions { display: none; }
@@ -36,7 +38,7 @@ defineEmits(['exit'])
   .app-shell--fit-content .shell-footer { gap: 8px; }
 }
 @media (min-width: 1024px) {
-  .app-shell { gap: 24px; padding: 32px 40px; }
+  .app-shell { gap: 24px; padding: max(32px, env(safe-area-inset-top)) max(40px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom)) max(40px, env(safe-area-inset-left)); }
   .shell-footer { flex-direction: row; justify-content: space-between; min-height: 64px; }
   .shell-actions { width: auto; }
   .app-shell--stack-actions .shell-actions { flex-direction: row; gap: 16px; }
@@ -44,7 +46,7 @@ defineEmits(['exit'])
   .shell-actions :deep(.button) { min-width: var(--action-min-width, 280px); }
 }
 @media (min-width: 1024px) and (max-height: 700px) {
-  .app-shell--fit-content { gap: 16px; padding: 20px 28px; }
+  .app-shell--fit-content { gap: 16px; padding: max(20px, env(safe-area-inset-top)) max(28px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(28px, env(safe-area-inset-left)); }
   .app-shell--fit-content :deep(.brand-header) { min-height: 64px; }
   .app-shell--fit-content :deep(.brand-header .brand-logo) { width: 228px; height: 64px; }
   .app-shell--fit-content .shell-footer { min-height: 60px; }

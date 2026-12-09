@@ -22,17 +22,17 @@ const isBias = computed(() => props.kind === 'bias')
 <style scoped>
 .paper-prompt { display: flex; flex-direction: column; gap: 12px; width: min(350px, 100%); min-height: 210px; padding: 18px 20px; border: 2px solid var(--color-ink); border-radius: 16px; background: var(--color-bias); box-shadow: 3px 4px 0 var(--color-ink); }
 .paper-prompt--reframe { background: var(--color-reframe); }
-.paper-prompt__label { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; line-height: 1.45; }
-.paper-prompt__text { font-size: 23px; font-weight: 900; line-height: 1.45; white-space: pre-line; }
+.paper-prompt__label { display: flex; align-items: center; gap: 8px; font-size: 0.9375rem; font-weight: 700; line-height: 1.45; }
+.paper-prompt__text { font-size: 1.4375rem; font-weight: 900; line-height: 1.45; white-space: pre-line; }
 .paper-prompt__rules { display: flex; flex-direction: column; gap: 12px; }
 .paper-prompt__rules span { height: 1px; background: var(--color-ink); }
-.paper-prompt__footnote { font-size: 13px; font-weight: 500; line-height: 1.45; color: var(--color-muted); }
+.paper-prompt__footnote { font-size: 0.8125rem; font-weight: 500; line-height: 1.45; color: var(--color-muted); }
 @media (min-width: 1024px) {
   .paper-prompt { width: 390px; min-height: 304px; padding: 32px; gap: 24px; border-width: 3px; border-radius: 10px; box-shadow: 5px 6px 0 var(--color-ink); }
-  .paper-prompt__label { font-size: 16px; font-weight: 500; line-height: 1.55; gap: 16px; }
-  .paper-prompt__text { font-size: 28px; line-height: 1.55; }
+  .paper-prompt__label { font-size: 1rem; font-weight: 500; line-height: 1.55; gap: 16px; }
+  .paper-prompt__text { font-size: 1.75rem; line-height: 1.55; }
   .paper-prompt__text .tablet-copy { display: inline; }
   .paper-prompt__rules { gap: 24px; }
-  .paper-prompt__footnote { font-size: 16px; line-height: 1.55; }
+  .paper-prompt__footnote { font-size: 1rem; line-height: 1.55; }
 }
 </style>

@@ -22,14 +22,15 @@ defineEmits(['exit'])
 <style scoped>
 .brand-header { display: flex; align-items: center; justify-content: space-between; min-height: 56px; gap: 16px; flex-shrink: 0; }
 .brand-header--home { min-height: 32px; }
-.brand-header :deep(.brand-logo) { width: min(190px, calc(100% - 104px)); height: auto; aspect-ratio: 190 / 53.48; }
-.home-venue { font-size: 15px; font-weight: 700; line-height: 1.45; }
+.brand-header :deep(.brand-logo) { width: min(190px, calc(100% - 104px)); min-width: 0; flex-shrink: 1; height: auto; aspect-ratio: 190 / 53.48; }
+.brand-header :deep(.button) { flex-shrink: 0; }
+.home-venue { font-size: 0.9375rem; font-weight: 700; line-height: 1.45; }
 .home-venue--tablet, .header-venue { display: none; }
 @media (min-width: 1024px) {
   .brand-header { min-height: 76px; }
   .brand-header :deep(.brand-logo) { width: 270px; height: 76px; }
   .brand-header--home { min-height: 24.8px; justify-content: flex-end; }
   .home-venue--mobile { display: none; }
-  .home-venue--tablet, .header-venue { display: inline; font-size: 16px; font-weight: 700; line-height: 1.55; }
+  .home-venue--tablet, .header-venue { display: inline; font-size: 1rem; font-weight: 700; line-height: 1.55; }
 }
 </style>

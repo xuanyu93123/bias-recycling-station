@@ -50,22 +50,23 @@ const navigation = useExperienceNavigation()
 <style scoped>
 .stories-view { position: relative; display: flex; flex-direction: column; gap: 16px; padding-bottom: 8px; }
 .stories-heading { display: flex; flex-direction: column; gap: 16px; position: relative; z-index: 1; }
-.stories-heading h1 { font-size: 28px; font-weight: 900; line-height: 1.45; }
-.stories-instruction { font-size: 16px; font-weight: 500; line-height: 1.5; }
-.stories-status, .story-availability { font-size: 14px; line-height: 1.5; color: var(--color-muted); }
-.story-shelf { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 167px)); gap: 16px; margin: 0; padding: 4px; padding-left: 0; }
+.stories-heading h1 { font-size: 1.75rem; font-weight: 900; line-height: 1.45; }
+.stories-instruction { font-size: 1rem; font-weight: 500; line-height: 1.5; }
+.stories-status, .story-availability { font-size: 0.875rem; line-height: 1.5; color: var(--color-muted); }
+.story-shelf { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 167px)); gap: 16px; margin: 0; padding: 4px 0; }
 .story-shelf__item { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
 .story-choice { position: relative; flex: 1; }
 .story-choice__button { position: absolute; inset: 0; width: 100%; border: 0; border-radius: var(--radius-book); background: transparent; cursor: pointer; }
 .story-choice__button:disabled { cursor: not-allowed; }
+.story-choice__button:focus-visible { outline-offset: -4px; }
 .story-availability { text-align: center; }
 .stories-random { display: flex; }
 .stories-random :deep(.button) { width: 100%; }
 .stories-halftone { display: none; }
 @media (min-width: 1024px) {
   .stories-heading { gap: 8px; }
-  .stories-heading h1 { font-size: 40px; line-height: 1.55; }
-  .stories-instruction { font-size: 20px; }
+  .stories-heading h1 { font-size: 2.5rem; line-height: 1.55; }
+  .stories-instruction { font-size: 1.25rem; }
   .story-shelf { grid-template-columns: repeat(5, minmax(0, 190px)); gap: clamp(24px, 2.68vw, 32px); justify-content: center; padding: 8px 4px; margin-top: 8px; z-index: 1; }
   .stories-random { display: none; }
   .stories-halftone { display: block; position: absolute; right: 18px; top: 30px; }

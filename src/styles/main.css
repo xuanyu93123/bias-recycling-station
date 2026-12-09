@@ -13,14 +13,14 @@ button:focus:not(:focus-visible), a:focus:not(:focus-visible) { outline: none; }
 .skip-link:focus { top: 16px; }
 .tablet-copy { display: none; }
 .message-view { display: flex; flex-direction: column; justify-content: center; gap: 24px; min-height: 100%; padding: 24px 0; }
-.message-view h1 { font-size: 36px; line-height: 1.45; font-weight: 900; }
-.eyebrow { font-size: 16px; font-weight: 700; }
-.intro { font-size: 18px; line-height: 1.55; }
+.message-view h1 { font-size: 2.25rem; line-height: 1.45; font-weight: 900; }
+.eyebrow { font-size: 1rem; font-weight: 700; }
+.intro { font-size: 1.125rem; line-height: 1.55; }
 .action-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 359px) { .action-cards { grid-template-columns: 1fr; } }
 @media (min-width: 1024px) {
   .mobile-copy { display: none; }
   .tablet-copy { display: block; }
-  .message-view h1 { font-size: 48px; }
+  .message-view h1 { font-size: 3rem; }
   .action-cards { gap: 32px; padding: 0 5px 6px 0; }
 }

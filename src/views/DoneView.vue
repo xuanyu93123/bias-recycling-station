@@ -30,11 +30,11 @@ const navigation = useExperienceNavigation()
 <style scoped>
 .done { position: relative; display: flex; align-items: center; min-height: 100%; padding: 24px 0; }
 .done__message { display: flex; flex-direction: column; gap: 24px; z-index: 1; }
-.done__label { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; line-height: 1.45; }
+.done__label { display: flex; align-items: center; gap: 8px; font-size: 0.875rem; font-weight: 700; line-height: 1.45; }
 .done__check { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; }
-.done h1 { font-size: 36px; font-weight: 900; line-height: 1.45; }
-.done__thanks { font-size: 20px; font-weight: 500; line-height: 1.45; }
-.done__invitation { font-size: 17px; font-weight: 500; line-height: 1.45; }
+.done h1 { font-size: 2.25rem; font-weight: 900; line-height: 1.45; }
+.done__thanks { font-size: 1.25rem; font-weight: 500; line-height: 1.45; }
+.done__invitation { font-size: 1.0625rem; font-weight: 500; line-height: 1.45; }
 .done__halftone { display: none; }
 .done__restart { background: var(--color-yellow); }
 .done__home { background: var(--color-white); }
@@ -46,14 +46,14 @@ const navigation = useExperienceNavigation()
   @container flow-content (max-height: 340px) {
     .done { padding: 8px 0; }
     .done__message { gap: 12px; }
-    .done h1 { font-size: 30px; line-height: 1.3; }
-    .done__thanks { font-size: 18px; line-height: 1.4; }
-    .done__invitation { font-size: 15px; line-height: 1.4; }
+    .done h1 { font-size: 1.875rem; line-height: 1.3; }
+    .done__thanks { font-size: 1.125rem; line-height: 1.4; }
+    .done__invitation { font-size: 0.9375rem; line-height: 1.4; }
   }
 }
 @media (min-width: 1024px) {
   .done__message { gap: 24px; }
-  .done h1 { font-size: 68px; line-height: 1.45; }
+  .done h1 { font-size: 4.25rem; line-height: 1.45; }
   .done__thanks { line-height: 1.55; }
   .done__halftone { display: block; position: absolute; top: 16px; right: 0; }
   .done__restart { background: var(--color-white); }
