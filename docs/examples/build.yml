@@ -18,6 +18,7 @@ jobs:
           node-version-file: .node-version
           cache: npm
       - run: npm ci
+      - run: npm test
       - run: npm run build
       - name: Build with project subpath
         run: npm run build

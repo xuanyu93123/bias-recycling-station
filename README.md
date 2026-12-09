@@ -76,6 +76,7 @@ vite.config.js            Vite 及部署 base 設定
 - [開發任務與相對排程 v1.0](docs/development-plan.md)
 - [GitHub 任務索引](docs/issues.md)
 - [DEV-01 驗證與交付紀錄](docs/dev-01-validation.md)
+- [DEV-02 影片測試與 R2 設定](docs/dev-02-media-check.md)
 - [DEV-03 共用元件與素材說明](docs/ui-components.md)
 - [DEV-03 驗證與交付紀錄](docs/dev-03-validation.md)
 - [Figma prototype](https://www.figma.com/design/a7SPEXc7bsTLiuoKH5uJt3)
