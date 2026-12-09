@@ -88,6 +88,11 @@ test('three seconds, synthetic ended, waiting and pause do not unlock; natural e
   assert.equal(media.currentTime, 8)
   assert.equal(media.loads, 1)
   assert.equal(await controller.play(), false)
+  media.currentTime = 0
+  media.emit('seeking')
+  assert.equal(media.currentTime, 8)
+  await media.play()
+  assert.equal(media.paused, true)
   assert.equal(experience.writeReframe(), true)
   assert.equal(media.src, '')
 })
@@ -226,4 +231,16 @@ test('a media error received during the exit dialog is visible after cancelling'
   assert.equal(experience.state.videoStatus, 'error')
   assert.equal(experience.state.videoCompleted, false)
   controller.dispose()
+})
+
+test('invalid actual metadata does not become a ready or completed video', async () => {
+  for (const duration of [NaN, Infinity, 0, -1]) {
+    const { experience, media, controller } = fixture()
+    media.duration = duration
+    media.emit('loadedmetadata')
+    assert.equal(experience.state.videoStatus, 'error')
+    assert.equal(await controller.play(), false)
+    assert.equal(experience.state.videoCompleted, false)
+    controller.dispose()
+  }
 })

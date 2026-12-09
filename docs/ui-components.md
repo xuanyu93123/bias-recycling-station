@@ -21,7 +21,7 @@
 | `StepBadge` | slot 傳入步驟文字 |
 | `ExitConfirmDialog` | `v-model:open`；發出 `cancel` 或 `confirm`，不自行重設進度或控制影片 |
 
-確認視窗使用原生 `dialog.showModal()`，背景不可操作；初始焦點為繼續體驗、Tab／Shift+Tab 在兩個按鈕間循環、Escape 等同取消、點背景不關閉。關閉後還原原按鈕焦點。DEV-05 已透過 ExperienceShell 接上退出重設；DEV-09 再串接實際播放器的暫停及恢復。
+確認視窗使用原生 `dialog.showModal()`，背景不可操作；初始焦點為繼續體驗、Tab／Shift+Tab 在兩個按鈕間循環、Escape 等同取消、點背景不關閉。關閉後還原原按鈕焦點。DEV-05 已透過 ExperienceShell 接上退出重設，DEV-08 已接實際影片的保守暫停；依開窗前狀態自動恢復由 DEV-09 完成。
 
 共用樣式在 `src/styles/tokens.css`。寬度小於 1024 CSS px 採手機版，大於等於 1024 採平板版；這是版面條件，不靠裝置名稱或 UA 判斷。正式版的旋轉、影片節點保留與流程守衛仍由 DEV-05／DEV-11 實作。
 

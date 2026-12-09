@@ -49,7 +49,10 @@ onBeforeUnmount(() => { stopWatchingExit(); controller?.dispose(); session?.disp
             <BaseButton class="watch__toggle" variant="secondary" :disabled="!canPlay" @click="active ? controller?.pause() : controller?.play()">
               {{ active ? '暫停' : state.videoStatus === 'paused' ? '繼續播放' : '開始播放' }}
             </BaseButton>
-            <p class="watch__status" :role="state.videoStatus === 'error' ? 'alert' : 'status'">{{ statusText }}</p>
+            <p class="watch__status" :role="state.videoStatus === 'error' ? 'alert' : 'status'">
+              <template v-if="state.videoStatus === 'playing'"><span class="mobile-copy">可暫停，無法快轉</span><span class="tablet-copy">{{ statusText }}</span></template>
+              <template v-else>{{ statusText }}</template>
+            </p>
           </template>
         </div>
         <p v-if="!state.videoCompleted" class="watch__instruction">請把故事聽完，再繼續下一步。</p>
@@ -68,6 +71,7 @@ onBeforeUnmount(() => { stopWatchingExit(); controller?.dispose(); session?.disp
 .watch { display: flex; flex-direction: column; min-height: 100%; padding-top: max(0px, calc((100cqh - 100cqw * 9 / 16 - 250px) / 2)); }
 .watch__body { display: flex; flex-direction: column; gap: 16px; }
 .watch__heading { display: flex; flex-direction: column; gap: 16px; }
+.watch :deep(.step-badge) { height: 32px; padding: 4px 12px; border-radius: 3px; }
 .watch h1 { font-size: 20px; font-weight: 900; line-height: 1.45; }
 .watch__media { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border: 2px solid var(--color-ink); border-radius: 12px; background: var(--color-ink); }
 .watch video { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
