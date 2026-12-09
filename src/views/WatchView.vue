@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import ExperienceShell from '../components/ExperienceShell.vue'
 import BaseButton from '../components/BaseButton.vue'
 import StepBadge from '../components/StepBadge.vue'
@@ -7,6 +7,7 @@ import check from '../assets/figma/check.svg'
 import { useExperience } from '../composables/useExperience.js'
 import { useExperienceNavigation } from '../composables/useExperienceNavigation.js'
 import { createVideoPlayback } from '../lib/videoPlayback.js'
+import { bindPlaybackExit } from '../composables/playbackExit.js'
 
 const experience = useExperience()
 const { state, selectedStory } = experience
@@ -21,12 +22,15 @@ const statusText = computed(() => ({
 })[state.videoStatus] || '')
 let session
 let controller
+let stopWatchingExit
 onMounted(() => {
   session = experience.createPlaybackSession()
-  if (session && video.value) controller = createVideoPlayback({ media: video.value, session, source: selectedStory.value?.videoUrl })
+  if (session && video.value) {
+    controller = createVideoPlayback({ media: video.value, session, source: selectedStory.value?.videoUrl })
+    stopWatchingExit = bindPlaybackExit(experience, controller)
+  }
 })
-const stopWatchingExit = watch(() => state.exitConfirmOpen, value => controller?.setBlocked(value), { flush: 'sync' })
-onBeforeUnmount(() => { stopWatchingExit(); controller?.dispose(); session?.dispose() })
+onBeforeUnmount(() => { stopWatchingExit?.(); controller?.dispose(); session?.dispose() })
 </script>
 
 <template>
