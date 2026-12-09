@@ -1,12 +1,12 @@
 <script setup>
 import BrandHeader from './BrandHeader.vue'
 import LibraryLogo from './LibraryLogo.vue'
-defineProps({ home: Boolean, canExit: Boolean, desktopActions: Boolean })
+defineProps({ home: Boolean, canExit: Boolean, desktopActions: Boolean, sky: Boolean })
 defineEmits(['exit'])
 </script>
 
 <template>
-  <div class="app-shell" :class="{ 'app-shell--home': home, 'app-shell--desktop-actions': desktopActions }">
+  <div class="app-shell" :class="{ 'app-shell--home': home, 'app-shell--desktop-actions': desktopActions, 'app-shell--sky': sky }">
     <BrandHeader :home="home" :can-exit="canExit" @exit="$emit('exit')" />
     <main id="main-content" class="shell-content" tabindex="-1"><slot /></main>
     <footer class="shell-footer">
@@ -19,6 +19,7 @@ defineEmits(['exit'])
 <style scoped>
 .app-shell { height: 100svh; display: flex; flex-direction: column; gap: 16px; padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); background: var(--color-paper); }
 .app-shell--home { height: 100dvh; background: var(--color-sky); }
+.app-shell--sky { background: var(--color-sky); }
 .shell-content { flex: 1; min-height: 0; min-width: 0; overflow-y: auto; overflow-x: hidden; outline-offset: -3px; }
 .shell-footer { display: flex; flex-direction: column-reverse; align-items: center; gap: 12px; flex-shrink: 0; }
 .shell-actions { width: 100%; display: flex; gap: 16px; }
@@ -29,6 +30,6 @@ defineEmits(['exit'])
   .shell-footer { flex-direction: row; justify-content: space-between; min-height: 64px; }
   .shell-actions { width: auto; }
   .app-shell--desktop-actions .shell-actions { display: flex; }
-  .shell-actions :deep(.button) { min-width: 280px; }
+  .shell-actions :deep(.button) { min-width: var(--action-min-width, 280px); }
 }
 </style>

@@ -186,6 +186,7 @@ export function createExperience({ catalog = stories, random = Math.random } = {
   return Object.freeze({
     state: readonly(state),
     selectedStory: computed(() => catalog.find(story => story.id === state.selectedStoryId)),
+    storyCatalog: readonly(catalog),
     availableStories,
     startExperience, selectStory, selectRandomStory, reselectStory, confirmStory, startWatching, writeReframe,
     finishWriting, finishExperience, restartExperience, returnHome,

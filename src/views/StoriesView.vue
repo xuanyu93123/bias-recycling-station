@@ -3,12 +3,11 @@ import ExperienceShell from '../components/ExperienceShell.vue'
 import StoryBook from '../components/StoryBook.vue'
 import StepBadge from '../components/StepBadge.vue'
 import BaseButton from '../components/BaseButton.vue'
-import { stories } from '../config/stories.js'
 import { useExperience } from '../composables/useExperience.js'
 import { useExperienceNavigation } from '../composables/useExperienceNavigation.js'
 import halftone from '../assets/figma/halftone.svg'
 
-const { availableStories } = useExperience()
+const { storyCatalog: stories, availableStories } = useExperience()
 const navigation = useExperienceNavigation()
 </script>
 
