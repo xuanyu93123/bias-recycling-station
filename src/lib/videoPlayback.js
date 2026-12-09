@@ -2,7 +2,7 @@ import { validateMediaUrl } from './mediaProbe.js'
 import { createWatchProgress } from './watchProgress.js'
 
 /** One controller owns one media element and one store session. No viewport-dependent remounts. */
-export function createVideoPlayback({ media, session, source, visibility = document, now = () => performance.now() }) {
+export function createVideoPlayback({ media, session, source, visibility = document, lifecycle = globalThis.window, now = () => performance.now() }) {
   const progress = createWatchProgress()
   const listeners = []
   let disposed = false
@@ -15,12 +15,17 @@ export function createVideoPlayback({ media, session, source, visibility = docum
   let playAttempt = 0
   let status = 'loading'
   let statusBeforeBlock = 'loading'
+  let resumeAfterBlock = false
+  let foreground = true
+  let frozen = false
+  let lastError = null
 
   const current = () => !disposed && !completed && session.isCurrent()
   const visible = () => visibility.visibilityState === 'visible'
-  const eligible = () => current() && !blocked && visible()
+  const eligible = () => current() && !blocked && visible() && foreground && !frozen
   const setStatus = (next, error) => {
     status = next
+    if (next === 'error') lastError = error
     if (current()) session.setStatus(next, error)
   }
   const listen = (target, event, callback) => {
@@ -57,12 +62,26 @@ export function createVideoPlayback({ media, session, source, visibility = docum
     if (!blocked) setStatus('paused')
   }
   function suspend() {
-    if (!current()) return
+    // The store blocks the session while a dialog is open, but interruptions must still revoke resume.
+    if (disposed || completed) return
+    resumeAfterBlock = false
     playAttempt += 1
     playRequested = false
     stopSampling()
     media.pause()
-    if (!blocked && started) setStatus('paused')
+    if (!blocked && started && status !== 'error') setStatus('paused')
+  }
+  function restorePausedState(previous = status) {
+    if (!current() || blocked) return
+    if (media.error || status === 'error' || previous === 'error') {
+      setStatus('error', lastError || '影片暫時無法播放，請確認網路，或結束體驗後重新開始。')
+    } else if (media.readyState >= 1 && (!Number.isFinite(media.duration) || media.duration <= 0)) {
+      setStatus('error', '影片資料無法讀取，請結束體驗後重新開始。')
+    } else if (started || ['paused', 'playing', 'buffering'].includes(previous)) {
+      setStatus('paused')
+    } else {
+      setStatus(media.readyState >= 2 ? 'ready' : 'loading')
+    }
   }
   async function play() {
     if (!eligible() || media.error || status === 'error' || playRequested) return false
@@ -175,10 +194,21 @@ export function createVideoPlayback({ media, session, source, visibility = docum
     setStatus('error', '影片暫時無法播放，請確認網路，或結束體驗後重新開始。')
   })
   listen(visibility, 'visibilitychange', () => {
-    // Any interruption invalidates the sampling anchor. Foreground return needs an explicit resume.
-    progress.stop()
     if (!visible()) suspend()
+    else if (!playRequested && !playing) restorePausedState()
   })
+  listen(visibility, 'freeze', () => { frozen = true; suspend() })
+  listen(visibility, 'resume', () => {
+    frozen = false
+    if (!playRequested && !playing) restorePausedState()
+  })
+  if (lifecycle) {
+    listen(lifecycle, 'blur', () => { foreground = false; suspend() })
+    listen(lifecycle, 'focus', () => {
+      foreground = true
+      if (!playRequested && !playing) restorePausedState()
+    })
+  }
 
   media.controls = false
   media.loop = false
@@ -193,23 +223,24 @@ export function createVideoPlayback({ media, session, source, visibility = docum
   return Object.freeze({
     play, pause, dispose,
     setBlocked(value) {
-      if (disposed || completed) return
+      if (disposed || completed || value === blocked) return
       if (value) {
         statusBeforeBlock = status
+        resumeAfterBlock = eligible() && playing && playRequested && !media.paused && status === 'playing'
+        // Called before the store closes the session gate: preserve the last foreground sample.
+        if (resumeAfterBlock && !media.seeking) sample()
         blocked = true
-        // The store already blocks the session while the exit dialog is open.
         playAttempt += 1
         playRequested = false
         stopSampling()
         media.pause()
       } else {
         blocked = false
-        if (media.error) {
-          setStatus('error', '影片暫時無法播放，請確認網路，或結束體驗後重新開始。')
-          return
-        }
-        const next = ['playing', 'buffering'].includes(statusBeforeBlock) ? 'paused' : statusBeforeBlock
-        setStatus(next === 'loading' && media.readyState >= 2 ? 'ready' : next)
+        const resume = resumeAfterBlock && eligible()
+        resumeAfterBlock = false
+        restorePausedState(statusBeforeBlock)
+        // Synchronous call from cancel's user gesture; play() handles denial and stale promises.
+        if (resume && status !== 'error') void play()
       }
     },
   })
