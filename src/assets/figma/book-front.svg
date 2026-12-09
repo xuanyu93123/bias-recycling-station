@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="210" height="320" viewBox="0 0 210 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Book / Front-facing cover and inset pages">
+<path id="Binding / front-facing spine" d="M0 7C0 3.13401 3.13401 0 7 0H12V301H0V7Z" fill="#161616" fill-opacity="0.0784314"/>
+<rect id="Binding / subtle cover crease" opacity="0.14" x="19" y="12" width="1" height="272" fill="#161616"/>
+<path id="Inset paper block / bottom only" d="M16 303H198V314H16C12 314 10 312 10 308.5C10 305 12 303 16 303Z" fill="#FFF6D8" stroke-width="1.5" stroke="#161616"/>
+<rect id="Page rule / horizontal" opacity="0.2" x="20" y="308" width="168" height="1" fill="#161616"/>
+<rect id="Front cover / lower edge overhang" x="9" y="300" width="199" height="2" fill="#161616"/>
+</g>
+</svg>

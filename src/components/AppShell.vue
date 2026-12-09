@@ -1,0 +1,32 @@
+<script setup>
+import BrandHeader from './BrandHeader.vue'
+import LibraryLogo from './LibraryLogo.vue'
+defineProps({ home: Boolean, canExit: Boolean })
+defineEmits(['exit'])
+</script>
+
+<template>
+  <div class="app-shell" :class="{ 'app-shell--home': home }">
+    <BrandHeader :home="home" :can-exit="canExit" @exit="$emit('exit')" />
+    <main id="main-content" class="shell-content" tabindex="-1"><slot /></main>
+    <footer class="shell-footer">
+      <LibraryLogo />
+      <div v-if="$slots.actions" class="shell-actions"><slot name="actions" /></div>
+    </footer>
+  </div>
+</template>
+
+<style scoped>
+.app-shell { height: 100svh; display: flex; flex-direction: column; gap: 16px; padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); background: var(--color-paper); }
+.app-shell--home { height: 100dvh; background: var(--color-sky); }
+.shell-content { flex: 1; min-height: 0; min-width: 0; overflow-y: auto; overflow-x: hidden; outline-offset: -3px; }
+.shell-footer { display: flex; flex-direction: column-reverse; align-items: center; gap: 12px; flex-shrink: 0; }
+.shell-actions { width: 100%; display: flex; gap: 16px; }
+.shell-actions :deep(.button) { flex: 1; }
+@media (min-width: 1024px) {
+  .app-shell { gap: 24px; padding: 32px 40px; }
+  .shell-footer { flex-direction: row; justify-content: space-between; min-height: 64px; }
+  .shell-actions { width: auto; }
+  .shell-actions :deep(.button) { min-width: 280px; }
+}
+</style>
