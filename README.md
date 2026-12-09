@@ -4,7 +4,7 @@
 
 ## 專案狀態
 
-Vue 3＋Vite＋JavaScript 與 Vue Router hash 路由。DEV-03 已依 Figma 套用正式首頁、去背 logo、品牌樣式及共用元件；DEV-04 已建立五故事共用設定。DEV-05 已加入共用流程狀態、路由守衛與重設，並接好首頁開始及選書準備頁的結束確認。正式媒體仍未上架，選書／介紹、後段畫面與播放器依後續 issues 實作。
+Vue 3＋Vite＋JavaScript 與 Vue Router hash 路由。DEV-03 已依 Figma 套用正式首頁、去背 logo、品牌樣式及共用元件；DEV-04 已建立五故事共用設定。DEV-05 已加入共用流程狀態、路由守衛與重設。DEV-06 已完成五本書選擇、隨機選書與故事介紹；正式媒體未上架，選書入口暫停用。後段書寫畫面與播放器依後續 issues 實作。
 
 手機和平板共用一套程式，以可用寬度調整排版。兩者皆需連網，影片由 Cloudflare R2 提供。已確認將 repo 公開，網站採 GitHub Pages；R2／正式網域等其餘前置事項仍由 PM-01 追蹤。
 
@@ -27,7 +27,7 @@ npm test
 
 建置輸出至 `dist/`；發布檔本機預覽：<http://localhost:4173/#/>。`vite preview` 用於檢查建置結果，不能當正式網站主機。
 
-目前可由首頁「開始體驗」進入 `/#/stories` 故事準備頁。DEV-05 已註冊完整體驗路徑並以記憶體狀態保護，直接開啟或重新整理深層網址會回首頁；體驗中不能用網址跳到舊步驟或略過影片。hash 路徑不傳給主機，不需要 rewrite。未開始時的未知路徑保留找不到頁面。
+目前可由首頁「開始體驗」進入 `/#/stories` 五故事選書頁。DEV-05 已註冊完整體驗路徑並以記憶體狀態保護，直接開啟或重新整理深層網址會回首頁；體驗中不能用網址跳到舊步驟或略過影片。hash 路徑不傳給主機，不需要 rewrite。未開始時的未知路徑保留找不到頁面。
 
 ## 部署與子路徑
 
@@ -84,6 +84,7 @@ vite.config.js            Vite 及部署 base 設定
 - [DEV-03 驗證與交付紀錄](docs/dev-03-validation.md)
 - [DEV-04 五故事共用設定與交付](docs/story-config.md)
 - [DEV-05 流程狀態、路由保護與重設](docs/experience-flow.md)
+- [DEV-06 選書與故事介紹交付](docs/dev-06-progress.md)
 - [Figma prototype](https://www.figma.com/design/a7SPEXc7bsTLiuoKH5uJt3)
 
 ## 本次範圍

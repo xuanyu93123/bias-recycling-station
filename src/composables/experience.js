@@ -20,8 +20,9 @@ function emptyState(currentStep = 'home') {
 }
 
 /** 一次掛載共用一個 instance；catalog 只供隔離測試注入，不由網址或瀏覽器儲存載入。 */
-export function createExperience({ catalog = stories } = {}) {
+export function createExperience({ catalog = stories, random = Math.random } = {}) {
   const state = reactive(emptyState())
+  const availableStories = computed(() => catalog.filter(story => story.enabled))
   let playbackGeneration = 0
   let activePlayback = null
 
@@ -60,6 +61,14 @@ export function createExperience({ catalog = stories } = {}) {
     resetTo('story-intro')
     state.selectedStoryId = story.id
     return true
+  }
+
+  function selectRandomStory() {
+    if (!at('stories') || availableStories.value.length === 0) return false
+    const sample = random()
+    if (!Number.isFinite(sample) || sample < 0 || sample >= 1) return false
+    const index = Math.floor(sample * availableStories.value.length)
+    return selectStory(availableStories.value[index].id)
   }
 
   function reselectStory() {
@@ -177,7 +186,9 @@ export function createExperience({ catalog = stories } = {}) {
   return Object.freeze({
     state: readonly(state),
     selectedStory: computed(() => catalog.find(story => story.id === state.selectedStoryId)),
-    startExperience, selectStory, reselectStory, confirmStory, startWatching, writeReframe,
+    storyCatalog: readonly(catalog),
+    availableStories,
+    startExperience, selectStory, selectRandomStory, reselectStory, confirmStory, startWatching, writeReframe,
     finishWriting, finishExperience, restartExperience, returnHome,
     requestExit, cancelExit, confirmExit, resetExperience, createPlaybackSession,
   })

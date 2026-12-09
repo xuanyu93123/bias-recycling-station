@@ -1,6 +1,7 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 import StoriesView from '../views/StoriesView.vue'
+import StoryIntroView from '../views/StoryIntroView.vue'
 import NotFoundView from '../views/NotFoundView.vue'
 import FlowPendingView from '../views/FlowPendingView.vue'
 import { useExperience } from '../composables/useExperience.js'
@@ -16,7 +17,7 @@ const router = createRouter({
     }] : []),
     ...experienceRoutes.map(route => ({
       ...route,
-      component: ({ home: HomeView, stories: StoriesView })[route.name] ?? FlowPendingView,
+      component: ({ home: HomeView, stories: StoriesView, 'story-intro': StoryIntroView })[route.name] ?? FlowPendingView,
     })),
     ...(import.meta.env.VITE_ENABLE_MEDIA_CHECK === 'true' ? [{
       path: '/media-check',
