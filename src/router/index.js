@@ -2,6 +2,9 @@ import { createRouter, createWebHashHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 import StoriesView from '../views/StoriesView.vue'
 import StoryIntroView from '../views/StoryIntroView.vue'
+import PaperWritingView from '../views/PaperWritingView.vue'
+import RecycleShareView from '../views/RecycleShareView.vue'
+import DoneView from '../views/DoneView.vue'
 import NotFoundView from '../views/NotFoundView.vue'
 import FlowPendingView from '../views/FlowPendingView.vue'
 import { useExperience } from '../composables/useExperience.js'
@@ -17,7 +20,15 @@ const router = createRouter({
     }] : []),
     ...experienceRoutes.map(route => ({
       ...route,
-      component: ({ home: HomeView, stories: StoriesView, 'story-intro': StoryIntroView })[route.name] ?? FlowPendingView,
+      ...({
+        home: { component: HomeView },
+        stories: { component: StoriesView },
+        'story-intro': { component: StoryIntroView },
+        before: { component: PaperWritingView, props: { kind: 'bias' } },
+        after: { component: PaperWritingView, props: { kind: 'reframe' } },
+        'recycle-share': { component: RecycleShareView },
+        done: { component: DoneView },
+      }[route.name] ?? { component: FlowPendingView }),
     })),
     ...(import.meta.env.VITE_ENABLE_MEDIA_CHECK === 'true' ? [{
       path: '/media-check',
@@ -34,8 +45,8 @@ const removeGuard = installExperienceGuard(router, useExperience())
 const removeLifecycle = installExperienceLifecycle(window, router, useExperience())
 if (import.meta.hot) import.meta.hot.dispose(() => { removeGuard(); removeLifecycle() })
 
-router.afterEach((to) => {
-  document.title = to.meta.title
+router.afterEach((to, _from, failure) => {
+  if (!failure) document.title = to.meta.title
 })
 
 export default router
