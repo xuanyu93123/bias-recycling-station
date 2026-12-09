@@ -23,10 +23,10 @@ test('five introductions switch all selected content together and confirm only e
   assert.equal(experience.state.videoCompleted, false)
 })
 
-test('introduction displays actual duration when delivered and marks script timing as an estimate', () => {
+test('introduction prefers actual duration and falls back to approximate script timing', () => {
   assert.equal(storyDurationLabel({ durationSeconds: 43.669333, scriptDurationSeconds: 58 }), '故事影片・約 44 秒')
   assert.equal(storyDurationLabel({ durationSeconds: 65 }), '故事影片・約 1 分 5 秒')
   assert.equal(storyDurationLabel({ durationSeconds: 120 }), '故事影片・約 2 分鐘')
-  assert.equal(storyDurationLabel({ durationSeconds: null, scriptDurationSeconds: 58 }), '故事影片・約 1 分鐘（估計）')
+  assert.equal(storyDurationLabel({ durationSeconds: null, scriptDurationSeconds: 58 }), '故事影片・約 1 分鐘')
   assert.equal(storyDurationLabel({ durationSeconds: NaN, scriptDurationSeconds: null }), '故事影片・片長確認中')
 })
