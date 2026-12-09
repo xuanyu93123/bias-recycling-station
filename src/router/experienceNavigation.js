@@ -26,6 +26,7 @@ export function createExperienceNavigation(router, experience) {
   return Object.freeze({
     startExperience: navigate('startExperience', 'push'),
     selectStory: navigate('selectStory', 'push'),
+    selectRandomStory: navigate('selectRandomStory', 'push'),
     reselectStory: navigate('reselectStory'),
     confirmStory: navigate('confirmStory'),
     startWatching: navigate('startWatching'),

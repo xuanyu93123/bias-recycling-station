@@ -13,8 +13,8 @@
 | `BrandIcon` | `name`: pencil / headphones / recycle / pin；`size` 預設 24，使用原始 SVG，由外層縮放 |
 | `BaseButton` | `variant`: primary / secondary / text；`disabled`、`type`、`to`、`block`；提供 slot 與原生事件。停用的導覽按鈕改為原生 disabled button |
 | `DecorativeBooks` | 首頁空白封面、標籤框與前視書側；兩本書微交疊；寬度不足時縮放整組圖形 |
-| `StoryBook` | 必填 `index`、`student`、`department`、`title`、`color`（yellow / sky / orange / green），從共用故事設定傳入；呈現書本，不自行處理選書或導覽 |
-| `ExperienceShell` | 體驗頁共用外框；連接當次狀態、頁首結束確認及退出重設，提供內容／actions slot；詳見 [DEV-05](experience-flow.md) |
+| `StoryBook` | 必填 `index`、`student`、`department`、`title`、`color`（yellow / sky / orange / green），從共用故事設定傳入；`responsive` 適應選書格寬並等比例縮放書側；不自行導覽 |
+| `ExperienceShell` | 體驗頁共用外框；連接當次狀態、頁首結束確認及退出重設，提供內容／actions slot；`desktopActions` 讓頁尾操作只在寬版顯示；詳見 [DEV-05](experience-flow.md) |
 | `PaperPrompt` | `kind`: bias / reframe；可用 `prompt` 替換示意句，不是輸入欄位 |
 | `FinalActionCard` | `kind`: bias / reframe；提示投入實體回收箱／貼分享牆，不是可點擊卡片 |
 | `StepBadge` | slot 傳入步驟文字 |

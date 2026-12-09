@@ -6,10 +6,11 @@ import { useExperienceNavigation } from '../composables/useExperienceNavigation.
 
 const experience = useExperience()
 const navigation = useExperienceNavigation()
+defineProps({ desktopActions: Boolean })
 </script>
 
 <template>
-  <AppShell :can-exit="!['home', 'done'].includes(experience.state.currentStep)" @exit="experience.requestExit">
+  <AppShell :desktop-actions="desktopActions" :can-exit="!['home', 'done'].includes(experience.state.currentStep)" @exit="experience.requestExit">
     <slot />
     <template v-if="$slots.actions" #actions><slot name="actions" /></template>
   </AppShell>

@@ -1,12 +1,12 @@
 <script setup>
 import BrandHeader from './BrandHeader.vue'
 import LibraryLogo from './LibraryLogo.vue'
-defineProps({ home: Boolean, canExit: Boolean })
+defineProps({ home: Boolean, canExit: Boolean, desktopActions: Boolean })
 defineEmits(['exit'])
 </script>
 
 <template>
-  <div class="app-shell" :class="{ 'app-shell--home': home }">
+  <div class="app-shell" :class="{ 'app-shell--home': home, 'app-shell--desktop-actions': desktopActions }">
     <BrandHeader :home="home" :can-exit="canExit" @exit="$emit('exit')" />
     <main id="main-content" class="shell-content" tabindex="-1"><slot /></main>
     <footer class="shell-footer">
@@ -23,10 +23,12 @@ defineEmits(['exit'])
 .shell-footer { display: flex; flex-direction: column-reverse; align-items: center; gap: 12px; flex-shrink: 0; }
 .shell-actions { width: 100%; display: flex; gap: 16px; }
 .shell-actions :deep(.button) { flex: 1; }
+.app-shell--desktop-actions .shell-actions { display: none; }
 @media (min-width: 1024px) {
   .app-shell { gap: 24px; padding: 32px 40px; }
   .shell-footer { flex-direction: row; justify-content: space-between; min-height: 64px; }
   .shell-actions { width: auto; }
+  .app-shell--desktop-actions .shell-actions { display: flex; }
   .shell-actions :deep(.button) { min-width: 280px; }
 }
 </style>
