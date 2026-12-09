@@ -4,7 +4,7 @@
 
 ## 專案狀態
 
-Vue 3＋Vite＋JavaScript 與 Vue Router hash 路由。DEV-03 已依 Figma 套用正式首頁、去背 logo、品牌樣式及書本／紙條／確認視窗等共用元件。故事選擇頁仍為準備畫面；五故事資料、完整流程守衛與正式播放器依後續 issues 實作。
+Vue 3＋Vite＋JavaScript 與 Vue Router hash 路由。DEV-03 已依 Figma 套用正式首頁、去背 logo、品牌樣式及書本／紙條／確認視窗等共用元件。DEV-04 已建立五故事共用設定，正式媒體尚未交付，全部維持未上架。故事選擇頁仍為準備畫面；完整流程守衛、選書介面與正式播放器依後續 issues 實作。
 
 手機和平板共用一套程式，以可用寬度調整排版。兩者皆需連網，影片由 Cloudflare R2 提供。已確認將 repo 公開，網站採 GitHub Pages；R2／正式網域等其餘前置事項仍由 PM-01 追蹤。
 
@@ -22,6 +22,7 @@ npm run dev
 ```sh
 npm run build
 npm run preview
+npm test
 ```
 
 建置輸出至 `dist/`；發布檔本機預覽：<http://localhost:4173/#/>。`vite preview` 用於檢查建置結果，不能當正式網站主機。
@@ -62,6 +63,7 @@ src/
   App.vue                 路由入口與跳至內容
   router/index.js         hash 路由
   components/             AppShell 與品牌共用元件
+  config/stories.js       五故事文字、書封與正式媒體設定
   assets/figma/           Figma 原始圖像與 SVG
   views/                  頁面
   styles/                 品牌 tokens 與基礎響應式樣式
@@ -79,6 +81,7 @@ vite.config.js            Vite 及部署 base 設定
 - [DEV-02 影片測試與 R2 設定](docs/dev-02-media-check.md)
 - [DEV-03 共用元件與素材說明](docs/ui-components.md)
 - [DEV-03 驗證與交付紀錄](docs/dev-03-validation.md)
+- [DEV-04 五故事共用設定與交付](docs/story-config.md)
 - [Figma prototype](https://www.figma.com/design/a7SPEXc7bsTLiuoKH5uJt3)
 
 ## 本次範圍

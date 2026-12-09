@@ -7,6 +7,7 @@ import PaperPrompt from '../components/PaperPrompt.vue'
 import FinalActionCard from '../components/FinalActionCard.vue'
 import StepBadge from '../components/StepBadge.vue'
 import ExitConfirmDialog from '../components/ExitConfirmDialog.vue'
+import { stories } from '../config/stories.js'
 const panels = [
   ['buttons', '按鈕與色彩'], ['books', '書本'], ['papers', '紙條'], ['actions', '回收與分享'], ['dialog', '結束確認'],
 ]
@@ -33,7 +34,11 @@ function report(value) { result.value = value }
         <StepBadge>01 / 選一本書</StepBadge>
       </section>
       <section v-else-if="panel === 'books'" class="preview-panel preview-books" aria-label="書本">
-        <StoryBook /><StoryBook index="02" student="佳宜" department="經濟學系" title="從成績之外，重新認識自己" color="sky" />
+        <StoryBook
+          v-for="story in stories" :key="story.id"
+          :index="story.order" :student="story.studentName"
+          :department="story.coverDepartment" :title="story.coverTitle" :color="story.theme"
+        />
       </section>
       <section v-else-if="panel === 'papers'" class="preview-panel preview-papers" aria-label="紙條">
         <PaperPrompt /><PaperPrompt kind="reframe" />

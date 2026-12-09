@@ -13,7 +13,7 @@
 | `BrandIcon` | `name`: pencil / headphones / recycle / pin；`size` 預設 24，使用原始 SVG，由外層縮放 |
 | `BaseButton` | `variant`: primary / secondary / text；`disabled`、`type`、`to`、`block`；提供 slot 與原生事件。停用的導覽按鈕改為原生 disabled button |
 | `DecorativeBooks` | 首頁空白封面、標籤框與前視書側；兩本書微交疊；寬度不足時縮放整組圖形 |
-| `StoryBook` | `index`、`student`、`department`、`title`、`color`（yellow / sky / orange / green）；呈現書本，不自行處理選書或導覽 |
+| `StoryBook` | 必填 `index`、`student`、`department`、`title`、`color`（yellow / sky / orange / green），從共用故事設定傳入；呈現書本，不自行處理選書或導覽 |
 | `PaperPrompt` | `kind`: bias / reframe；可用 `prompt` 替換示意句，不是輸入欄位 |
 | `FinalActionCard` | `kind`: bias / reframe；提示投入實體回收箱／貼分享牆，不是可點擊卡片 |
 | `StepBadge` | slot 傳入步驟文字 |
@@ -53,7 +53,7 @@ Noto Sans TC Variable 由 `@fontsource-variable/noto-sans-tc` 5.3.2 提供，SIL
 
 ## 內部預覽
 
-建置時 `VITE_ENABLE_COMPONENT_PREVIEW=true` 才會加入 `/#/components` 與元件預覽的延遲載入程式。預設及正式版設為 false，首頁不提供預覽入口。這是開發工具，不是正式體驗流程。預覽書本文字僅用來確認元件排版，正式五故事文案由 DEV-04 統一。
+建置時 `VITE_ENABLE_COMPONENT_PREVIEW=true` 才會加入 `/#/components` 與元件預覽的延遲載入程式。預設及正式版設為 false，首頁不提供預覽入口。這是開發工具，不是正式體驗流程。書本預覽已改讀 [DEV-04 五故事共用設定](story-config.md)，顯示五本正式文案；包含尚未交付媒體的故事，供排版檢查，並不代表已上架。
 
 PowerShell：
 
