@@ -9,7 +9,7 @@ const navigation = useExperienceNavigation()
 </script>
 
 <template>
-  <ExperienceShell green stack-actions>
+  <ExperienceShell green stack-actions fit-content>
     <section class="done" aria-labelledby="done-title">
       <img class="done__halftone" :src="halftone" alt="" aria-hidden="true" />
       <div class="done__message">
@@ -38,6 +38,19 @@ const navigation = useExperienceNavigation()
 .done__halftone { display: none; }
 .done__restart { background: var(--color-yellow); }
 .done__home { background: var(--color-white); }
+@media (max-width: 1023px) {
+  @container flow-content (max-height: 440px) {
+    .done { padding: 12px 0; }
+    .done__message { gap: 16px; }
+  }
+  @container flow-content (max-height: 340px) {
+    .done { padding: 8px 0; }
+    .done__message { gap: 12px; }
+    .done h1 { font-size: 30px; line-height: 1.3; }
+    .done__thanks { font-size: 18px; line-height: 1.4; }
+    .done__invitation { font-size: 15px; line-height: 1.4; }
+  }
+}
 @media (min-width: 1024px) {
   .done__message { gap: 24px; }
   .done h1 { font-size: 68px; line-height: 1.45; }

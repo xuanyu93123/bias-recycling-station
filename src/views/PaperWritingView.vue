@@ -11,7 +11,7 @@ const navigation = useExperienceNavigation()
 </script>
 
 <template>
-  <ExperienceShell>
+  <ExperienceShell fit-content>
     <section class="writing" aria-labelledby="writing-title">
       <header class="writing__heading">
         <p class="eyebrow">{{ isBias ? '02 / 聽之前' : '04 / 聽之後' }}</p>
@@ -44,6 +44,26 @@ const navigation = useExperienceNavigation()
 .writing h1 { font-size: 28px; font-weight: 900; line-height: 1.45; }
 .writing__body { display: flex; flex-direction: column; gap: 24px; }
 .writing__guidance { font-size: 16px; font-weight: 500; line-height: 1.45; }
+@media (max-width: 1023px) {
+  @container flow-content (max-height: 500px) {
+    .writing { gap: 12px; }
+    .writing__heading { gap: 12px; }
+    .writing h1 { font-size: 24px; }
+    .writing__body { gap: 16px; }
+    .writing :deep(.paper-prompt) { min-height: 176px; padding: 14px 16px; gap: 8px; }
+    .writing :deep(.paper-prompt__text) { font-size: 21px; line-height: 1.35; }
+    .writing :deep(.paper-prompt__rules) { gap: 8px; }
+  }
+  @container flow-content (max-height: 380px) {
+    .writing, .writing__heading, .writing__body { gap: 8px; }
+    .writing h1 { font-size: 22px; line-height: 1.35; }
+    .writing__guidance { font-size: 14px; line-height: 1.4; }
+    .writing :deep(.paper-prompt) { min-height: 150px; padding: 12px 14px; gap: 6px; }
+    .writing :deep(.paper-prompt__text) { font-size: 20px; }
+    .writing :deep(.paper-prompt__footnote) { font-size: 12px; }
+    .writing :deep(.paper-prompt__rules) { gap: 6px; }
+  }
+}
 @media (min-width: 1024px) {
   .writing { gap: 32px; }
   .writing h1 { font-size: 40px; line-height: 1.55; }
