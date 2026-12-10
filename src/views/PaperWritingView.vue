@@ -71,4 +71,20 @@ const navigation = useExperienceNavigation()
   .writing__guidance { max-width: 570px; font-size: 1.375rem; line-height: 1.55; }
   .writing__body :deep(.paper-prompt) { flex-shrink: 0; }
 }
+@media (min-width: 1024px) and (orientation: landscape) {
+  @container flow-content (max-height: 540px) {
+    .writing { gap: 16px; }
+    .writing__heading { gap: 8px; }
+    .writing h1 { font-size: 2rem; line-height: 1.35; }
+    .writing__body { gap: 24px; padding-right: 16px; }
+    .writing :deep(.paper-prompt) { min-height: 0; padding: 16px 24px; gap: 12px; }
+    .writing :deep(.paper-prompt__rules) { gap: 12px; }
+  }
+  @container flow-content (max-height: 415px) {
+    .writing { gap: 8px; }
+    .writing h1 { font-size: 1.75rem; }
+    .writing :deep(.paper-prompt) { padding: 12px 20px; gap: 6px; }
+    .writing :deep(.paper-prompt__text) { font-size: 1.5rem; }
+  }
+}
 </style>

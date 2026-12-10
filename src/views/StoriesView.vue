@@ -71,4 +71,21 @@ const navigation = useExperienceNavigation()
   .stories-random { display: none; }
   .stories-halftone { display: block; position: absolute; right: 18px; top: 30px; }
 }
+@media (min-width: 1024px) and (orientation: landscape) {
+  @container flow-content (max-height: 540px) {
+    .stories-view, .stories-heading { gap: 6px; }
+    .stories-heading h1 { font-size: 2rem; line-height: 1.3; }
+    .stories-instruction { font-size: 1.125rem; }
+    .story-shelf { margin-top: 0; grid-template-columns: repeat(5, minmax(0, clamp(145px, calc((100cqh - 144px) * 210 / 320), 190px))); }
+  }
+  @container flow-content (max-height: 480px) {
+    .stories-heading { flex-flow: row wrap; align-items: center; gap: 6px 12px; }
+    .stories-heading h1 { font-size: 1.625rem; }
+    .stories-instruction { font-size: 1rem; }
+    .story-shelf { padding-block: 3px; grid-template-columns: repeat(5, minmax(0, 160px)); }
+    .story-shelf__item { gap: 4px; }
+    .stories-view :deep(.story-book--responsive) { padding: 12px 10px 20px 16px; }
+    .stories-view :deep(.story-book__department) { font-size: 1.125rem; margin-bottom: 4px; }
+  }
+}
 </style>

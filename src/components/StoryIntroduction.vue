@@ -51,4 +51,12 @@ watch(() => [props.story.id, props.story.posterUrl], () => { posterFailed.value 
   .story-introduction__duration { grid-area: duration; font-size: 1rem; }
   .story-introduction__duration .tablet-copy { display: block; }
 }
+@media (min-width: 1024px) and (orientation: landscape) {
+  @container flow-content (max-height: 540px) {
+    .story-introduction { grid-template-columns: minmax(0, min(40%, calc((100cqh - 24px) * 440 / 466))) minmax(0, 1fr); column-gap: 32px; }
+    .story-introduction__information { gap: 12px; }
+    .story-introduction__title { font-size: 1.875rem; line-height: 1.35; }
+    .story-introduction__description { font-size: 1.125rem; line-height: 1.45; }
+  }
+}
 </style>

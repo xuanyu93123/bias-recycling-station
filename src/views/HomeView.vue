@@ -47,4 +47,11 @@ const navigation = useExperienceNavigation()
   .home-halftone { display: block; position: absolute; right: 89px; top: calc(50% - 182.4px); }
   .home-hero :deep(.decorative-books) { z-index: 1; }
 }
+@media (min-width: 1024px) and (orientation: landscape) {
+  @container flow-content (max-height: 415px) {
+    .home-intro { gap: 12px; }
+    .home-intro :deep(.brand-logo--hero) { width: 440px; height: auto; }
+    .home-hero :deep(.decorative-books) { max-height: 100%; }
+  }
+}
 </style>

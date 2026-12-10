@@ -39,16 +39,22 @@ defineEmits(['exit'])
 }
 @media (min-width: 1024px) {
   .app-shell { gap: 24px; padding: max(32px, env(safe-area-inset-top)) max(40px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom)) max(40px, env(safe-area-inset-left)); }
+  .shell-content { container: flow-content / size; }
   .shell-footer { flex-direction: row; justify-content: space-between; min-height: 64px; }
   .shell-actions { width: auto; }
   .app-shell--stack-actions .shell-actions { flex-direction: row; gap: 16px; }
   .app-shell--desktop-actions .shell-actions { display: flex; }
   .shell-actions :deep(.button) { min-width: var(--action-min-width, 280px); }
 }
-@media (min-width: 1024px) and (max-height: 700px) {
-  .app-shell--fit-content { gap: 16px; padding: max(20px, env(safe-area-inset-top)) max(28px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(28px, env(safe-area-inset-left)); }
-  .app-shell--fit-content :deep(.brand-header) { min-height: 64px; }
-  .app-shell--fit-content :deep(.brand-header .brand-logo) { width: 228px; height: 64px; }
-  .app-shell--fit-content .shell-footer { min-height: 60px; }
+@media (min-width: 1024px) and (orientation: landscape) and (max-height: 820px) {
+  .app-shell { gap: 12px; padding: max(16px, env(safe-area-inset-top)) max(28px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(28px, env(safe-area-inset-left)); }
+  .app-shell :deep(.brand-header:not(.brand-header--home)) { min-height: 64px; }
+  .app-shell :deep(.brand-header .brand-logo) { width: 228px; height: 64px; }
+  .app-shell .shell-footer { min-height: 60px; }
+}
+@media (min-width: 1024px) and (orientation: landscape) and (max-height: 570px) {
+  .app-shell { gap: 6px; padding-block: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-bottom)); }
+  .app-shell :deep(.brand-header:not(.brand-header--home)) { min-height: 52px; }
+  .app-shell :deep(.brand-header .brand-logo) { width: 184px; height: 52px; }
 }
 </style>
