@@ -1,4 +1,5 @@
 import test from 'node:test'
+import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { stories, getStoryById, getEnabledStories } from '../src/config/stories.js'
@@ -33,15 +34,22 @@ test('every introduction matches spec §5.2.1 and cover line breaks preserve all
   })
 })
 
-test('missing official media stays null and unpublished; script estimates never become actual durations', () => {
-  for (const story of stories) {
-    assert.equal(story.scriptDurationSeconds, 58)
-    for (const field of ['posterUrl', 'videoUrl', 'assetVersion', 'durationSeconds', 'bytes']) {
-      assert.equal(story[field], null, `${story.id}.${field} is awaiting DEV-12 delivery`)
-    }
-    assert.equal(story.enabled, false)
+test('each official video and poster match the delivered story', () => {
+  const delivery = [
+    ['service-science', '偏見回收站-服科_20261208164502.mp4', 35.0, 32381741, '5ec49d7817bab8210c13f3539d24c4038385c3df64678b20538839d0569478d5'],
+    ['economics', '偏見回收站-經濟_20261208183654.mp4', 37.860026, 35971635, '0ddb9732487af4f9990d0adc3079ee7ce7a013cb4b65a2f110d543a9b4ebeacb'],
+    ['hss', '偏見回收站-人社_20261208193157.mp4', 40.384, 38393267, 'a09785af619578a30c439837f9edb23cf322e4ca15afee04146cd236a53bfa28'],
+    ['cs', '偏見回收站-資工_20261208201405.mp4', 43.669333, 40116938, 'a1e02d048ab31e4cf3b77d07d49a61557b5fe0f19a4a32ddac92df3e3f384651'],
+    ['foreign-languages', '偏見回收站-外文_20261210193018.mp4', 40.916667, 38119555, '65221f6c6b641b5bb1952d26b554c2ddbae29cd09ba14ceb28546bd026f0dbe6'],
+  ]
+  for (const [id, filename, seconds, bytes, imageHash] of delivery) {
+    const story = getStoryById(id)
+    assert.equal(decodeURIComponent(new URL(story.videoUrl).pathname), '/' + filename)
+    assert.equal(story.durationSeconds, seconds)
+    assert.equal(story.bytes, bytes)
+    assert.equal(story.assetVersion, '2026-12-10-v1')
+    assert.equal(createHash('sha256').update(readFileSync(new URL(story.posterUrl))).digest('hex'), imageHash)
   }
-  assert.deepEqual(getEnabledStories(), [])
 })
 
 test('lookup returns the same immutable story and never substitutes an unknown ID', () => {
@@ -53,5 +61,5 @@ test('lookup returns the same immutable story and never substitutes an unknown I
   assert.throws(() => { stories.reverse() }, TypeError)
   const enabled = getEnabledStories()
   enabled.push(stories[0])
-  assert.deepEqual(getEnabledStories(), [])
+  assert.deepEqual(getEnabledStories(), stories.filter(story => story.enabled))
 })
