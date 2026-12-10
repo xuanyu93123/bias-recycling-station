@@ -59,4 +59,11 @@ const navigation = useExperienceNavigation()
   .done__restart { background: var(--color-white); }
   .done__home { background: var(--color-yellow); }
 }
+@media (min-width: 1024px) and (orientation: landscape) {
+  @container flow-content (max-height: 415px) {
+    .done { padding: 8px 0; }
+    .done__message { gap: 12px; }
+    .done h1 { font-size: 3rem; }
+  }
+}
 </style>

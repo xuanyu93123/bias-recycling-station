@@ -88,4 +88,11 @@ const navigation = useExperienceNavigation()
     .recycle-share :deep(.final-action__description) { font-size: 1rem; }
   }
 }
+@media (min-width: 1024px) and (orientation: landscape) {
+  @container flow-content (max-height: 415px) {
+    .recycle-share { gap: 8px; }
+    .recycle-share :deep(.final-action) { min-height: 0; }
+    .recycle-share :deep(.final-action__paper) { min-height: 0; }
+  }
+}
 </style>
