@@ -36,7 +36,7 @@ test('only enabled stories are candidates and empty / invalid random values do n
     assert.equal(experience.state.currentStep, 'stories')
     assert.equal(experience.state.selectedStoryId, null)
   }
-  const empty = createExperience({ random: () => { throw new Error('must not sample empty catalog') } })
+  const empty = createExperience({ catalog: [], random: () => { throw new Error('must not sample empty catalog') } })
   empty.startExperience()
   assert.equal(empty.selectRandomStory(), false)
 })
