@@ -52,6 +52,7 @@ watch(() => [props.story.id, props.story.posterUrl], () => { posterFailed.value 
   .story-introduction__duration .tablet-copy { display: block; }
 }
 @media (min-width: 1024px) and (orientation: landscape) {
+  .story-introduction__portrait img { object-fit: cover; }
   @container flow-content (max-height: 540px) {
     .story-introduction { grid-template-columns: minmax(0, min(40%, calc((100cqh - 24px) * 440 / 466))) minmax(0, 1fr); column-gap: 32px; }
     .story-introduction__information { gap: 12px; }
