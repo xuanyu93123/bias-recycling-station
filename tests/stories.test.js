@@ -42,6 +42,7 @@ test('each official video and poster match the delivered story', () => {
     ['cs', '偏見回收站-資工_20261208201405.mp4', 43.669333, 40116938, 'a1e02d048ab31e4cf3b77d07d49a61557b5fe0f19a4a32ddac92df3e3f384651'],
     ['foreign-languages', '偏見回收站-外文_20261210193018.mp4', 40.916667, 38119555, '65221f6c6b641b5bb1952d26b554c2ddbae29cd09ba14ceb28546bd026f0dbe6'],
   ]
+  assert.deepEqual(getEnabledStories().map(story => story.id), delivery.map(([id]) => id))
   for (const [id, filename, seconds, bytes, imageHash] of delivery) {
     const story = getStoryById(id)
     assert.equal(decodeURIComponent(new URL(story.videoUrl).pathname), '/' + filename)
