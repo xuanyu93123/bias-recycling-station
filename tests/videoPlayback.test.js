@@ -31,12 +31,7 @@ class FakeVideo extends EventTarget {
   pause() { this.pauses += 1; this.paused = true; this.emit('pause') }
 }
 
-function fixture({ ready = true, timers = {} } = {}) {
-  const experience = createExperience({ catalog: stories.map(s => ({ ...s, enabled: true })) })
-  experience.startExperience()
-  experience.selectStory('cs')
-  experience.confirmStory()
-  experience.startWatching()
+function attachPlayback(experience, { ready = true, timers = {}, source = experience.selectedStory.value.videoUrl } = {}) {
   const session = experience.createPlaybackSession()
   const media = new FakeVideo()
   media.readyState = ready ? 4 : 0
@@ -44,7 +39,7 @@ function fixture({ ready = true, timers = {} } = {}) {
   visibility.visibilityState = 'visible'
   const lifecycle = new EventTarget()
   let clock = 0
-  const controller = createVideoPlayback({ media, session, source: 'https://media.example/cs-v1.mp4', visibility, lifecycle, now: () => clock, timers })
+  const controller = createVideoPlayback({ media, session, source, visibility, lifecycle, now: () => clock, timers })
   session.onCleanup(bindPlaybackExit(experience, controller))
   if (ready) { media.readyState = 4; media.emit('loadedmetadata') }
   const advance = (position, elapsed = 1000) => {
@@ -54,6 +49,15 @@ function fixture({ ready = true, timers = {} } = {}) {
     media.emit('timeupdate')
   }
   return { experience, media, visibility, lifecycle, controller, session, advance, setClock: value => { clock = value } }
+}
+
+function fixture(options) {
+  const experience = createExperience({ catalog: stories.map(s => ({ ...s, enabled: true })) })
+  experience.startExperience()
+  experience.selectStory('cs')
+  experience.confirmStory()
+  experience.startWatching()
+  return attachPlayback(experience, { source: 'https://media.example/cs-v1.mp4', ...options })
 }
 
 test('one selected source loads with no native controls, loop, remote playback or picture-in-picture', () => {
@@ -477,6 +481,56 @@ test('disposal removes every interruption listener and cannot resume a new round
   assert.equal(experience.state.videoCompleted, false)
   assert.equal(experience.state.watchedUntil, 0)
   controller.dispose()
+})
+
+test('late media events from a completed story do not interrupt a different story already playing', async t => {
+  const experience = createExperience()
+  t.after(() => experience.resetExperience())
+  experience.startExperience()
+  experience.selectStory('cs')
+  experience.confirmStory()
+  experience.startWatching()
+  const first = attachPlayback(experience)
+  assert.equal(await first.controller.play(), true)
+  for (let position = 1; position <= first.media.duration; position += 1) first.advance(position)
+  first.media.ended = true
+  first.media.pause()
+  first.media.emit('ended')
+  assert.equal(experience.writeReframe(), true)
+  assert.equal(first.media.src, '')
+  assert.equal(first.media.paused, true)
+  experience.finishWriting()
+  experience.finishExperience()
+  experience.restartExperience()
+  experience.selectStory('economics')
+  experience.confirmStory()
+  experience.startWatching()
+
+  const second = attachPlayback(experience)
+  assert.notEqual(second.media.src, stories.find(story => story.id === 'cs').videoUrl)
+  assert.equal(second.media.src, experience.selectedStory.value.videoUrl)
+  assert.equal(experience.state.watchedUntil, 0)
+  assert.equal(experience.writeReframe(), false)
+  assert.equal(await second.controller.play(), true)
+  second.advance(2, 2000)
+
+  first.media.emit('waiting')
+  first.media.emit('error')
+  first.media.currentTime = first.media.duration
+  first.media.ranges = [[0, first.media.duration]]
+  first.media.ended = true
+  first.media.emit('timeupdate')
+  first.media.emit('ended')
+
+  assert.equal(experience.state.selectedStoryId, 'economics')
+  assert.equal(experience.state.videoStatus, 'playing')
+  assert.equal(experience.state.videoError, null)
+  assert.equal(experience.state.watchedUntil, 2)
+  assert.equal(experience.state.lastPlaybackPosition, 2)
+  assert.equal(experience.writeReframe(), false)
+  assert.equal(second.media.paused, false)
+  second.advance(3)
+  assert.equal(experience.state.watchedUntil, 3)
 })
 
 function fakeTimers() {
