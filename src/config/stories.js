@@ -1,7 +1,7 @@
 /**
  * 手機、平板共用的故事目錄。文案依 docs/spec.md §5.2；書封換行及配色依 Figma U02／M02。
- * 正式媒體由 DEV-12 依故事 ID 交付；null 表示尚未交付，enabled 只在驗收後設為 true。
- * DEV-02 測試片不列入正式目錄。scriptDurationSeconds 僅供介紹估時，不可用於播放解鎖。
+ * 正式媒體依 #16 交付版本配對。enabled 控制選書及隨機選書。
+ * durationSeconds 用於介紹頁。觀看完成由播放器驗證。
  *
  * @typedef {Readonly<{
  *   id: string, order: number, departmentName: string, title: string, description: string,
@@ -13,18 +13,15 @@
  * }>} Story
  */
 
-/** @param {Pick<Story, 'id' | 'order' | 'departmentName' | 'title' | 'description' | 'studentName' | 'studentYear' | 'coverDepartment' | 'coverTitle' | 'theme'> & Partial<Story>} content
+/** @param {Pick<Story, 'id' | 'order' | 'departmentName' | 'title' | 'description' | 'studentName' | 'studentYear' | 'coverDepartment' | 'coverTitle' | 'theme'> & Pick<Story, 'durationSeconds' | 'bytes' | 'enabled'> & { videoFile: string }} content
  * @returns {Story}
  */
-function defineStory(content) {
+function defineStory({ videoFile, ...content }) {
   return Object.freeze({
-    posterUrl: null,
-    videoUrl: null,
-    assetVersion: null,
+    posterUrl: new URL(`../assets/stories/${content.id}.jpg`, import.meta.url).href,
+    videoUrl: 'https://pub-f665986a5b01479a85a9d9a598da084d.r2.dev/' + encodeURIComponent(videoFile),
+    assetVersion: '2026-12-10-v1',
     scriptDurationSeconds: 58,
-    durationSeconds: null,
-    bytes: null,
-    enabled: false,
     ...content,
     studentLabel: `${content.studentName}｜${content.studentYear}`,
   })
@@ -34,6 +31,10 @@ function defineStory(content) {
 export const stories = Object.freeze([
   defineStory({
     id: 'service-science',
+    videoFile: '偏見回收站-服科_20261208164502.mp4',
+    durationSeconds: 35.0,
+    bytes: 32381741,
+    enabled: true,
     order: 1,
     departmentName: '服務科學研究所',
     studentName: '子安',
@@ -46,6 +47,10 @@ export const stories = Object.freeze([
   }),
   defineStory({
     id: 'economics',
+    videoFile: '偏見回收站-經濟_20261208183654.mp4',
+    durationSeconds: 37.860026,
+    bytes: 35971635,
+    enabled: true,
     order: 2,
     departmentName: '經濟學系',
     studentName: '佳宜',
@@ -58,6 +63,10 @@ export const stories = Object.freeze([
   }),
   defineStory({
     id: 'hss',
+    videoFile: '偏見回收站-人社_20261208193157.mp4',
+    durationSeconds: 40.384,
+    bytes: 38393267,
+    enabled: true,
     order: 3,
     departmentName: '人文社會學院學士班',
     studentName: '以恩',
@@ -70,6 +79,10 @@ export const stories = Object.freeze([
   }),
   defineStory({
     id: 'cs',
+    videoFile: '偏見回收站-資工_20261208201405.mp4',
+    durationSeconds: 43.669333,
+    bytes: 40116938,
+    enabled: true,
     order: 4,
     departmentName: '資訊工程學系',
     studentName: '小瑜',
@@ -82,6 +95,10 @@ export const stories = Object.freeze([
   }),
   defineStory({
     id: 'foreign-languages',
+    videoFile: '偏見回收站-外文_20261210193018.mp4',
+    durationSeconds: 40.916667,
+    bytes: 38119555,
+    enabled: true,
     order: 5,
     departmentName: '外國語文學系',
     studentName: '宥庭',
