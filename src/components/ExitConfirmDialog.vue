@@ -68,9 +68,9 @@ onBeforeUnmount(() => { if (dialog.value?.open) dialog.value.close() })
 .exit-dialog__description { margin-bottom: 16px; font-size: 1rem; font-weight: 500; line-height: 1.45; }
 .exit-dialog__actions { display: flex; flex-direction: column; gap: 16px; }
 .exit-dialog__actions :deep(.button:focus-visible) {
+  border-width: 5px;
+  padding: 6px 14px;
   outline: none;
-  text-decoration: underline 2px;
-  text-underline-offset: .2em;
 }
 @media (min-width: 1024px) {
   .exit-dialog { width: 650px; padding: 48px; border-width: 3px; border-radius: 20px; box-shadow: 6px 7px 0 var(--color-ink); scrollbar-gutter: stable both-edges; }
@@ -80,5 +80,6 @@ onBeforeUnmount(() => { if (dialog.value?.open) dialog.value.close() })
   .exit-dialog__description { margin-bottom: 24px; font-size: 1.25rem; font-weight: 400; line-height: 1.55; }
   .exit-dialog__actions { padding-top: 16px; flex-direction: row; justify-content: center; gap: 32px; }
   .exit-dialog__actions :deep(.button) { width: 240px; flex-shrink: 0; }
+  .exit-dialog__actions :deep(.button:focus-visible) { padding: 10px 14px; }
 }
 </style>
