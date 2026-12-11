@@ -54,8 +54,8 @@ onBeforeUnmount(() => { if (dialog.value?.open) dialog.value.close() })
       <span class="tablet-copy">本次選擇與播放進度將會重設。<br />下一位讀者可以從首頁重新開始。</span>
     </p>
     <div class="exit-dialog__actions">
-      <BaseButton class="exit-dialog__cancel" variant="primary" autofocus @click="close('cancel')">繼續體驗</BaseButton>
-      <BaseButton class="exit-dialog__confirm" variant="secondary" @click="close('confirm')">結束，回首頁</BaseButton>
+      <BaseButton variant="primary" autofocus @click="close('cancel')">繼續體驗</BaseButton>
+      <BaseButton variant="secondary" @click="close('confirm')">結束，回首頁</BaseButton>
     </div>
   </dialog>
 </template>
@@ -67,6 +67,11 @@ onBeforeUnmount(() => { if (dialog.value?.open) dialog.value.close() })
 .exit-dialog__title { margin-bottom: 16px; font-size: 1.75rem; font-weight: 900; line-height: 1.45; }
 .exit-dialog__description { margin-bottom: 16px; font-size: 1rem; font-weight: 500; line-height: 1.45; }
 .exit-dialog__actions { display: flex; flex-direction: column; gap: 16px; }
+.exit-dialog__actions :deep(.button:focus-visible) {
+  outline: none;
+  text-decoration: underline 2px;
+  text-underline-offset: .2em;
+}
 @media (min-width: 1024px) {
   .exit-dialog { width: 650px; padding: 48px; border-width: 3px; border-radius: 20px; box-shadow: 6px 7px 0 var(--color-ink); scrollbar-gutter: stable both-edges; }
   .exit-dialog::backdrop { background: rgb(48 44 53 / .7); }
@@ -75,7 +80,5 @@ onBeforeUnmount(() => { if (dialog.value?.open) dialog.value.close() })
   .exit-dialog__description { margin-bottom: 24px; font-size: 1.25rem; font-weight: 400; line-height: 1.55; }
   .exit-dialog__actions { padding-top: 16px; flex-direction: row; justify-content: center; gap: 32px; }
   .exit-dialog__actions :deep(.button) { width: 240px; flex-shrink: 0; }
-  .exit-dialog__cancel { background: var(--color-white); }
-  .exit-dialog__confirm { background: var(--color-yellow); }
 }
 </style>
