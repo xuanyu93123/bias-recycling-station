@@ -1,3 +1,7 @@
+import { getPagesVideoUrl, storyVideoFiles } from './storyVideoFiles.js'
+
+const usePagesR2 = import.meta.env?.VITE_USE_PAGES_R2 === 'true'
+
 /**
  * 手機、平板共用的故事目錄。文案依 docs/spec.md §5.2；書封換行及配色依 Figma U02／M02。
  * 正式媒體依 #16 交付版本配對。enabled 控制選書及隨機選書。
@@ -13,13 +17,15 @@
  * }>} Story
  */
 
-/** @param {Pick<Story, 'id' | 'order' | 'departmentName' | 'title' | 'description' | 'studentName' | 'studentYear' | 'coverDepartment' | 'coverTitle' | 'theme'> & Pick<Story, 'durationSeconds' | 'bytes' | 'enabled'> & { videoFile: string }} content
+/** @param {Pick<Story, 'id' | 'order' | 'departmentName' | 'title' | 'description' | 'studentName' | 'studentYear' | 'coverDepartment' | 'coverTitle' | 'theme'> & Pick<Story, 'durationSeconds' | 'bytes' | 'enabled'>} content
  * @returns {Story}
  */
-function defineStory({ videoFile, ...content }) {
+function defineStory(content) {
   return Object.freeze({
     posterUrl: new URL(`../assets/stories/${content.id}.jpg`, import.meta.url).href,
-    videoUrl: 'https://pub-f665986a5b01479a85a9d9a598da084d.r2.dev/' + encodeURIComponent(videoFile),
+    videoUrl: usePagesR2
+      ? getPagesVideoUrl(content.id, window.location.origin)
+      : 'https://pub-f665986a5b01479a85a9d9a598da084d.r2.dev/' + encodeURIComponent(storyVideoFiles[content.id]),
     assetVersion: '2026-12-10-v1',
     scriptDurationSeconds: 58,
     ...content,
@@ -31,7 +37,6 @@ function defineStory({ videoFile, ...content }) {
 export const stories = Object.freeze([
   defineStory({
     id: 'service-science',
-    videoFile: '偏見回收站-服科_20261208164502.mp4',
     durationSeconds: 35.0,
     bytes: 32381741,
     enabled: true,
@@ -47,7 +52,6 @@ export const stories = Object.freeze([
   }),
   defineStory({
     id: 'economics',
-    videoFile: '偏見回收站-經濟_20261208183654.mp4',
     durationSeconds: 37.860026,
     bytes: 35971635,
     enabled: true,
@@ -63,7 +67,6 @@ export const stories = Object.freeze([
   }),
   defineStory({
     id: 'hss',
-    videoFile: '偏見回收站-人社_20261208193157.mp4',
     durationSeconds: 40.384,
     bytes: 38393267,
     enabled: true,
@@ -79,7 +82,6 @@ export const stories = Object.freeze([
   }),
   defineStory({
     id: 'cs',
-    videoFile: '偏見回收站-資工_20261208201405.mp4',
     durationSeconds: 43.669333,
     bytes: 40116938,
     enabled: true,
@@ -95,7 +97,6 @@ export const stories = Object.freeze([
   }),
   defineStory({
     id: 'foreign-languages',
-    videoFile: '偏見回收站-外文_20261210193018.mp4',
     durationSeconds: 40.916667,
     bytes: 38119555,
     enabled: true,

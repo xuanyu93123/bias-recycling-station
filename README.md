@@ -6,7 +6,7 @@
 
 Vue 3＋Vite＋JavaScript 與 Vue Router hash 路由。DEV-03 已依 Figma 套用正式首頁、去背 logo、品牌樣式及共用元件；DEV-04 已建立五故事共用設定。DEV-05 已加入共用流程狀態、路由守衛與重設。DEV-06 已完成五本書選擇、隨機選書與故事介紹；正式媒體按故事逐一開放，版本與驗證進度見 [DEV-12](docs/dev-12-media.md)。DEV-07 已完成兩次實體書寫、同頁回收分享與完成頁；DEV-08 已接入播放器、連續觀看驗證與播畢解鎖，iOS 實機驗收待補；DEV-09 已加入確認取消恢復與背景中斷保護，三星手機切 App／鎖屏已通過使用者驗收，Apple 裝置待補；DEV-10 已加入前景 20 秒無進展逾時與同頁重試，手機模擬失敗後重試已通過使用者驗收，真實網路中斷待補。DEV-11 已完成六種寬度與大字版面修正，210 個版面案例通過，真實影片跨尺寸保留節點與進度；三星手機橫直旋轉、大字及底部按鈕已通過使用者測試。平板分割畫面與 Apple 裝置安全區待驗收。
 
-手機和平板共用一套程式，以可用寬度調整排版。兩者皆需連網，影片由 Cloudflare R2 提供。已確認將 repo 公開，網站採 GitHub Pages；R2／正式網域等其餘前置事項仍由 PM-01 追蹤。
+手機和平板共用一套程式，以可用寬度調整排版。兩者皆需連網，影片由 Cloudflare R2 提供。正式網站採 Cloudflare Pages，GitHub Pages 提供既有預覽。
 
 ## 開發環境與指令
 
@@ -31,6 +31,12 @@ npm test
 
 ## 部署與子路徑
 
+正式網址為 <https://bias-recycling-station.pages.dev/#/>。在 Cloudflare Pages 專案的 Production 環境將 R2 bucket `bias-recycling-station-media` 綁定為 `STORY_MEDIA`。執行 `npm run build:pages`，透過 Direct Upload 上傳 `dist/pages/` 的內容（含 `_worker.js` 與 `_routes.json`）。網站以同網域的 `/media/` 路徑串流五部正式影片。
+
+新部署後，從正式入口核對五部影片可完整播放，並確認影片的 HEAD 回傳 MP4 類型與長度、分段 GET 回傳 HTTP 206。若需回復，在 Pages 專案的 Deployments 選擇上一筆成功的 Production 部署。
+
+### GitHub Pages 預覽
+
 `.env.example` 提供 `APP_BASE_PATH` 範例；預設 `/`，適用 Cloudflare Pages 等根目錄網站。若使用 GitHub Pages 專案網址，建置前設定 `/bias-recycling-station/`。
 
 PowerShell：
@@ -49,7 +55,7 @@ APP_BASE_PATH=/bias-recycling-station/ npm run build
 
 子路徑建置的本機預覽是 `http://localhost:4173/bias-recycling-station/#/`。切回根路徑時，移除環境變數或設為 `/` 後重新建置。
 
-預覽網址：<https://xuanyu93123.github.io/bias-recycling-station/#/>。本次經 PM 確認，repo 的程式、文件與 issues 改為公開，使用 GitHub Pages。建置檔透過 `gh-pages` 分支發布，原始碼另由功能分支與 PR 審查；目前不自動部署每次變更，更新預覽時須重新建置並發布。
+預覽網址：<https://xuanyu93123.github.io/bias-recycling-station/#/>。建置檔透過 `gh-pages` 分支發布，原始碼另由功能分支與 PR 審查。
 
 CI 範例位於 [docs/examples/build.yml](docs/examples/build.yml)，具備 GitHub `workflow` 權限後可啟用。正式手機實機開啟仍須另行驗收，不以瀏覽器的手機尺寸模擬取代。
 

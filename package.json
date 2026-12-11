@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
+    "build:pages": "node scripts/build-pages.js",
     "preview": "vite preview --host 0.0.0.0",
     "test": "node --test"
   },
