@@ -363,7 +363,7 @@ Figma：<https://www.figma.com/design/a7SPEXc7bsTLiuoKH5uJt3>
 
 - 正式影片來源採 R2。公開讀取權限仍待確認；若採公開讀取，知道網址的人可存取影片，CORS 不是觀看授權。
 - 管理金鑰只供開發者上傳，不寫進前端、故事設定或公開 repository。
-- R2 正式來源優先使用自訂網域；`r2.dev` 僅供開發測試。網站與影片都須 HTTPS。
+- 正式網站及影片沿用 `https://bias-recycling-station.pages.dev`。Pages Functions 透過 R2 綁定串流五支已授權影片；`r2.dev` 保留供開發預覽。
 - 正確設定 `Content-Type: video/mp4`、Range 請求與正式網站來源的 CORS；使用 `crossorigin="anonymous"` 時須確認實際回應可讀取。
 - 公開 repo／私有 repo 與網站公開範圍分別確認，不把 private repo 當成網站或影片的存取保護。
 - GitHub Pages 如有專案子路徑，需正確設定 Vite base 與素材路徑。
