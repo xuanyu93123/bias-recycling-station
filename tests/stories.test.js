@@ -36,11 +36,11 @@ test('every introduction matches spec §5.2.1 and cover line breaks preserve all
 
 test('each official video and poster match the delivered story', () => {
   const delivery = [
-    ['service-science', 'service-science-v2-d605a91162c5.mp4', 50.021333, 65383835, 'f89ea1c14257b743edd62b6fb8931c68e5eb45515168acb500d511bb07bf75af'],
-    ['economics', 'economics-v2-7d08c65f68ba.mp4', 44.708333, 7882247, '1456abafaabb83179068d13365271e33b128ce6cb2c4b9c33f8e000e08903756'],
-    ['hss', 'hss-v2-bf1be7ee5583.mp4', 45.05, 13132503, 'e7a2e69ca9d21fa718530961543a4526e2ec14998ed22595c3cd2e321d075ac7'],
-    ['cs', 'cs-v2-8ab414eca9c6.mp4', 58.0, 8553057, '3b305670ba37d59586a4c6a08c384470942b26fdbde2a4861799855d927b1eda'],
-    ['foreign-languages', 'foreign-languages-v2-4c1311cb5443.mp4', 50.037, 11708053, 'e08b290b05b30382dc44afb833c34a4151e45446c2c88f615bc7a1aa7e72547e'],
+    ['service-science', '服科所-子安.MP4', 50.021333, 65383835, 'f89ea1c14257b743edd62b6fb8931c68e5eb45515168acb500d511bb07bf75af'],
+    ['economics', '經濟系-佳宜.mp4', 44.708333, 7882247, '1456abafaabb83179068d13365271e33b128ce6cb2c4b9c33f8e000e08903756'],
+    ['hss', '人社院-以恩.mp4', 45.05, 13132503, 'e7a2e69ca9d21fa718530961543a4526e2ec14998ed22595c3cd2e321d075ac7'],
+    ['cs', '資工系-阿哲.mp4', 58.0, 8553057, '3b305670ba37d59586a4c6a08c384470942b26fdbde2a4861799855d927b1eda'],
+    ['foreign-languages', '外文系-小庭.mp4', 50.037, 11708053, 'e08b290b05b30382dc44afb833c34a4151e45446c2c88f615bc7a1aa7e72547e'],
   ]
   assert.deepEqual(getEnabledStories().map(story => story.id), delivery.map(([id]) => id))
   for (const [id, filename, seconds, bytes, imageHash] of delivery) {

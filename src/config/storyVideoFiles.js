@@ -1,10 +1,10 @@
-// #45 的已授權正式影片，檔名含素材版本。
+// #45 的已授權正式影片，採用 R2 的 v2 原檔名，換版時須另用新檔名。
 export const storyVideoFiles = Object.freeze({
-  'service-science': 'service-science-v2-d605a91162c5.mp4',
-  economics: 'economics-v2-7d08c65f68ba.mp4',
-  hss: 'hss-v2-bf1be7ee5583.mp4',
-  cs: 'cs-v2-8ab414eca9c6.mp4',
-  'foreign-languages': 'foreign-languages-v2-4c1311cb5443.mp4',
+  'service-science': '服科所-子安.MP4',
+  economics: '經濟系-佳宜.mp4',
+  hss: '人社院-以恩.mp4',
+  cs: '資工系-阿哲.mp4',
+  'foreign-languages': '外文系-小庭.mp4',
 })
 
 export const pagesMediaPath = '/media/'
