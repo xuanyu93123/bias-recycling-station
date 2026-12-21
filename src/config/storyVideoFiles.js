@@ -1,10 +1,10 @@
-// #16 的已授權正式影片，檔名含素材版本。
+// #45 的已授權正式影片，檔名含素材版本。
 export const storyVideoFiles = Object.freeze({
-  'service-science': '偏見回收站-服科_20261208164502.mp4',
-  economics: '偏見回收站-經濟_20261208183654.mp4',
-  hss: '偏見回收站-人社_20261208193157.mp4',
-  cs: '偏見回收站-資工_20261208201405.mp4',
-  'foreign-languages': '偏見回收站-外文_20261210193018.mp4',
+  'service-science': 'service-science-v2-d605a91162c5.mp4',
+  economics: 'economics-v2-7d08c65f68ba.mp4',
+  hss: 'hss-v2-bf1be7ee5583.mp4',
+  cs: 'cs-v2-8ab414eca9c6.mp4',
+  'foreign-languages': 'foreign-languages-v2-4c1311cb5443.mp4',
 })
 
 export const pagesMediaPath = '/media/'
