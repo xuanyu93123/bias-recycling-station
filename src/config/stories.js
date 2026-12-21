@@ -4,7 +4,7 @@ const usePagesR2 = import.meta.env?.VITE_USE_PAGES_R2 === 'true'
 
 /**
  * 手機、平板共用的故事目錄。文案依 docs/spec.md §5.2；書封換行及配色依 Figma U02／M02。
- * 正式媒體依 #16 交付版本配對。enabled 控制選書及隨機選書。
+ * 正式媒體依 #45 交付版本配對。enabled 控制選書及隨機選書。
  * durationSeconds 用於介紹頁。觀看完成由播放器驗證。
  *
  * @typedef {Readonly<{
@@ -22,11 +22,11 @@ const usePagesR2 = import.meta.env?.VITE_USE_PAGES_R2 === 'true'
  */
 function defineStory(content) {
   return Object.freeze({
-    posterUrl: new URL(`../assets/stories/${content.id}.jpg`, import.meta.url).href,
+    posterUrl: new URL(`../assets/stories/${content.id}.png`, import.meta.url).href,
     videoUrl: usePagesR2
       ? getPagesVideoUrl(content.id, window.location.origin)
       : 'https://pub-f665986a5b01479a85a9d9a598da084d.r2.dev/' + encodeURIComponent(storyVideoFiles[content.id]),
-    assetVersion: '2026-12-10-v1',
+    assetVersion: 'v2',
     scriptDurationSeconds: 58,
     ...content,
     studentLabel: `${content.studentName}｜${content.studentYear}`,
@@ -37,8 +37,8 @@ function defineStory(content) {
 export const stories = Object.freeze([
   defineStory({
     id: 'service-science',
-    durationSeconds: 35.0,
-    bytes: 32381741,
+    durationSeconds: 50.021333,
+    bytes: 65383835,
     enabled: true,
     order: 1,
     departmentName: '服務科學研究所',
@@ -52,8 +52,8 @@ export const stories = Object.freeze([
   }),
   defineStory({
     id: 'economics',
-    durationSeconds: 37.860026,
-    bytes: 35971635,
+    durationSeconds: 44.708333,
+    bytes: 7882247,
     enabled: true,
     order: 2,
     departmentName: '經濟學系',
@@ -67,8 +67,8 @@ export const stories = Object.freeze([
   }),
   defineStory({
     id: 'hss',
-    durationSeconds: 40.384,
-    bytes: 38393267,
+    durationSeconds: 45.05,
+    bytes: 13132503,
     enabled: true,
     order: 3,
     departmentName: '人文社會學院學士班',
@@ -82,30 +82,30 @@ export const stories = Object.freeze([
   }),
   defineStory({
     id: 'cs',
-    durationSeconds: 43.669333,
-    bytes: 40116938,
+    durationSeconds: 58.0,
+    bytes: 8553057,
     enabled: true,
     order: 4,
     departmentName: '資訊工程學系',
-    studentName: '小瑜',
+    studentName: '阿哲',
     studentYear: '大四',
     title: '行程很多，卻常被想像成宅宅的人',
-    description: '小瑜除了寫程式，也跑社團、參加活動。\n期末專題會和組員一起熬夜，生活卻不只有電腦；聽小瑜分享系所標籤之外的日常。',
+    description: '阿哲除了寫程式，也跑社團、參加活動。\n期末專題會和組員一起熬夜，生活卻不只有電腦；聽阿哲分享系所標籤之外的日常。',
     coverDepartment: '資訊工程\n學系',
     coverTitle: '行程很多，\n卻常被想像成\n宅宅的人',
     theme: 'green',
   }),
   defineStory({
     id: 'foreign-languages',
-    durationSeconds: 40.916667,
-    bytes: 38119555,
+    durationSeconds: 50.037,
+    bytes: 11708053,
     enabled: true,
     order: 5,
     departmentName: '外國語文學系',
-    studentName: '宥庭',
+    studentName: '小庭',
     studentYear: '大四',
     title: '還在探索未來，卻常被認定要當英文老師的人',
-    description: '宥庭喜歡語言，也還在探索未來。\n從文學、語言學到翻譯，聽宥庭說說正在學什麼，以及為什麼不該被直接決定未來的出路。',
+    description: '小庭喜歡語言，也還在探索未來。\n從文學、語言學到翻譯，聽小庭說說正在學什麼，以及為什麼不該被直接決定未來的出路。',
     coverDepartment: '外國語文\n學系',
     coverTitle: '還在探索未來，\n卻常被認定要當\n英文老師的人',
     theme: 'yellow',

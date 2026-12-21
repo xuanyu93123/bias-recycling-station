@@ -1,10 +1,10 @@
-// #16 的已授權正式影片，檔名含素材版本。
+// #45 的已授權正式影片，採用 R2 的 v2 原檔名，換版時須另用新檔名。
 export const storyVideoFiles = Object.freeze({
-  'service-science': '偏見回收站-服科_20261208164502.mp4',
-  economics: '偏見回收站-經濟_20261208183654.mp4',
-  hss: '偏見回收站-人社_20261208193157.mp4',
-  cs: '偏見回收站-資工_20261208201405.mp4',
-  'foreign-languages': '偏見回收站-外文_20261210193018.mp4',
+  'service-science': '服科所-子安.MP4',
+  economics: '經濟系-佳宜.mp4',
+  hss: '人社院-以恩.mp4',
+  cs: '資工系-阿哲.mp4',
+  'foreign-languages': '外文系-小庭.mp4',
 })
 
 export const pagesMediaPath = '/media/'

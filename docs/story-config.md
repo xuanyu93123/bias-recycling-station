@@ -11,8 +11,8 @@
 | 01 | service-science | 服務科學研究所 | 子安｜碩一 | 每次介紹系所，都要從頭解釋的人 | yellow |
 | 02 | economics | 經濟學系 | 佳宜｜大四 | 總是被朋友追問股票的人 | sky |
 | 03 | hss | 人文社會學院學士班 | 以恩｜大三 | 還在找方向，但很在意自己學什麼的人 | orange |
-| 04 | cs | 資訊工程學系 | 小瑜｜大四 | 行程很多，卻常被想像成宅宅的人 | green |
-| 05 | foreign-languages | 外國語文學系 | 宥庭｜大四 | 還在探索未來，卻常被認定要當英文老師的人 | yellow |
+| 04 | cs | 資訊工程學系 | 阿哲｜大四 | 行程很多，卻常被想像成宅宅的人 | green |
+| 05 | foreign-languages | 外國語文學系 | 小庭｜大四 | 還在探索未來，卻常被認定要當英文老師的人 | yellow |
 
 五份短介皆使用 spec §5.2.1 全文，以 `\n` 分隔兩句；不是從 Google Docs 即時讀取。`coverDepartment`／`coverTitle` 只加入 Figma 換行，完整名稱與標題沒有刪字。`studentLabel` 由角色與年級組合，避免另存一份不一致的文案。
 
@@ -38,9 +38,11 @@ const selected = getStoryById(selectedStoryId)
 - `StoryBook` 的文案及配色 props 改為必填，呼叫端傳入共用設定，避免元件內藏有預設故事。現有唯一呼叫端為元件預覽。
 - 正式選書／介紹頁由 DEV-06 實作，播放器由 DEV-08 實作；這些頁面接入時沿用上述來源，無需新增手機／平板名單。
 
-## 媒體狀態與後續交付
+## DEV-04 當時的媒體狀態與後續交付
 
-目前五故事的 `posterUrl`、`videoUrl`、`assetVersion`、`durationSeconds`、`bytes` **全部為 `null`**，`enabled` **全部為 `false`**，因此正式可選故事為空。`null` 表示未交付／未確認；不使用空網址、0 秒、共用 Avatar 圖片或其他系所影片充數。
+新版角色依 #45 交付檔名更新。現行媒體請見[正式媒體紀錄](dev-12-media.md)。
+
+DEV-04 交付時，五故事的 `posterUrl`、`videoUrl`、`assetVersion`、`durationSeconds`、`bytes` **全部為 `null`**，`enabled` **全部為 `false`**，因此正式可選故事為空。`null` 表示未交付／未確認；不使用空網址、0 秒、共用 Avatar 圖片或其他系所影片充數。
 
 每個故事均保留 `scriptDurationSeconds: 58`，僅供尚未交片時的介紹估時。它不是實際片長，也不是完成解鎖依據。DEV-02 資工測試影片的網址、43.669333 秒與 40,116,938 bytes 留在內部測試紀錄，未冒充正式媒體。
 
